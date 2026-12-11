@@ -662,6 +662,15 @@ function getEditorHTML(): string {
             qrElement.src = qrCodeUrl;
           }
 
+          const backFontSize = document.getElementById('backFontSize').value;
+          const previewBackElement = document.querySelector('.preview-card-back');
+          if (previewBackElement) {
+            const backInfoDiv = previewBackElement.querySelector('[style*="font-size"]');
+            if (backInfoDiv) {
+              backInfoDiv.style.fontSize = backFontSize + 'px';
+            }
+          }
+
           const linksHtml = links.map(link => {
             const platform = linkPlatforms.find(p => p.name === link.platform);
             const displayText = link.title || (platform ? link.platform : 'Link');
