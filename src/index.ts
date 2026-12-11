@@ -1087,31 +1087,13 @@ function getProfileHTML(profile: any): string {
               <div style="position: absolute; top: 15px; left: 15px; right: 15px;">
                 <div style="font-size: 10px; font-weight: 900; color: #cc0000; margin-bottom: 2px; line-height: 1.2;">${profile.companyName || 'บริษัท ไอ.ที.ซี. (1993) จำกัด'}</div>
               </div>
-              <div style="position: absolute; bottom: 15px; left: 15px; right: 15px; font-size: 8px; line-height: 1.8;">
-                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-solid fa-phone" style="width: 12px; color: #34b7f1;"></i>
-                  <span>089-213-1300</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-solid fa-envelope" style="width: 12px; color: #ea4335;"></i>
-                  <span>napatpong.s@itc-group.co.th</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-brands fa-facebook-f" style="width: 12px; color: #1877f2;"></i>
-                  <span>napatpong</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-brands fa-instagram" style="width: 12px; color: #e1306c;"></i>
-                  <span>napatp0ng</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-brands fa-line" style="width: 12px; color: #00b900;"></i>
-                  <span>napatp0ng</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 4px;">
-                  <i class="fa-brands fa-youtube" style="width: 12px; color: #ff0000;"></i>
-                  <span>napatp0ng</span>
-                </div>
+              <div style="position: absolute; bottom: 15px; left: 15px; right: 15px; font-size: ${profile.backFontSize || 8}px; line-height: 1.8;">
+                ${profile.phone ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-solid fa-phone" style="width: 12px; color: #34b7f1;"></i><span>${profile.phone}</span></div>` : ''}
+                ${profile.email ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-solid fa-envelope" style="width: 12px; color: #ea4335;"></i><span>${profile.email}</span></div>` : ''}
+                ${profile.facebook ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-brands fa-facebook-f" style="width: 12px; color: #1877f2;"></i><span>${profile.facebook}</span></div>` : ''}
+                ${profile.instagram ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-brands fa-instagram" style="width: 12px; color: #e1306c;"></i><span>${profile.instagram}</span></div>` : ''}
+                ${profile.line ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-brands fa-line" style="width: 12px; color: #00b900;"></i><span>${profile.line}</span></div>` : ''}
+                ${profile.youtube ? `<div style="display: flex; align-items: center; gap: 4px;"><i class="fa-brands fa-youtube" style="width: 12px; color: #ff0000;"></i><span>${profile.youtube}</span></div>` : ''}
               </div>
               <div style="position: absolute; bottom: 10px; right: 10px; width: 60px; height: 60px;">
                 <img src="${qrCodeUrl}" style="width: 100%; height: 100%; object-fit: contain;" alt="QR Code">
