@@ -712,9 +712,16 @@ function getProfileHTML(profile: any): string {
           background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
           min-height: 100vh;
           display: flex;
+          flex-direction: column;
           align-items: center;
           justify-content: center;
           padding: 20px;
+        }
+        .container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 30px;
         }
         .profile-card {
           perspective: 1000px;
@@ -797,16 +804,20 @@ function getProfileHTML(profile: any): string {
           margin-bottom: 5px;
           text-transform: uppercase;
         }
-          font-size: 24px;
-          font-weight: 700;
-          margin-bottom: 8px;
-        }
         .bio {
           font-size: 14px;
           opacity: 0.9;
         }
-        .links {
-          padding: 20px;
+        .links-section {
+          width: 100%;
+          max-width: 400px;
+        }
+        .links-title {
+          text-align: center;
+          color: white;
+          margin-bottom: 15px;
+          font-size: 14px;
+          font-weight: 600;
         }
         .link {
           display: flex;
@@ -832,41 +843,42 @@ function getProfileHTML(profile: any): string {
           transform: translateY(-2px);
           box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
-        .footer {
-          text-align: center;
-          padding: 15px;
-          border-top: 1px solid #eee;
-          font-size: 12px;
-          color: #999;
-        }
       </style>
     </head>
     <body>
-      <div class="profile-card" onclick="this.classList.toggle('flipped')">
-        <div class="card-inner">
-          <!-- Front: Business Card -->
-          <div class="card-face card-front" style="background-image: url('${profile.avatar}'); background-size: cover; background-position: center;">
-            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));"></div>
-            <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
-              ${profile.avatar ? `<img src="${profile.avatar}" class="card-avatar" alt="Avatar">` : '<div class="card-avatar" style="background: rgba(255,255,255,0.3);"></div>'}
-              <div class="card-name">${profile.displayName}</div>
-              <div class="card-bio" style="font-size: 11px; opacity: 0.9; margin-bottom: 15px; max-width: 90%;">${profile.bio || 'Digital Link Hub'}</div>
-              <div class="card-contact" style="text-align: center; font-size: 10px;">
-                ${profile.links.find((l: any) => l.platform === 'Phone')?.url ? `<div class="card-contact-item">☎ ${profile.links.find((l: any) => l.platform === 'Phone').url}</div>` : ''}
-                ${profile.links.find((l: any) => l.platform === 'Email')?.url ? `<div class="card-contact-item">📧 ${profile.links.find((l: any) => l.platform === 'Email').url.replace('mailto:', '')}</div>` : ''}
+      <div class="container">
+        <!-- Business Card -->
+        <div class="profile-card" onclick="this.classList.toggle('flipped')">
+          <div class="card-inner">
+            <!-- Front: Business Card -->
+            <div class="card-face card-front" style="background-image: url('${profile.avatar}'); background-size: cover; background-position: center;">
+              <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));"></div>
+              <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                ${profile.avatar ? `<img src="${profile.avatar}" class="card-avatar" alt="Avatar">` : '<div class="card-avatar" style="background: rgba(255,255,255,0.3);"></div>'}
+                <div class="card-name">${profile.displayName}</div>
+                <div class="card-bio" style="font-size: 11px; opacity: 0.9; margin-bottom: 15px; max-width: 90%;">${profile.bio || 'Digital Link Hub'}</div>
+                <div class="card-contact" style="text-align: center; font-size: 10px;">
+                  ${profile.links.find((l: any) => l.platform === 'Phone')?.url ? `<div class="card-contact-item">☎ ${profile.links.find((l: any) => l.platform === 'Phone').url}</div>` : ''}
+                  ${profile.links.find((l: any) => l.platform === 'Email')?.url ? `<div class="card-contact-item">📧 ${profile.links.find((l: any) => l.platform === 'Email').url.replace('mailto:', '')}</div>` : ''}
+                </div>
+                <div style="font-size: 9px; opacity: 0.7; margin-top: 10px;">👆 Click to flip</div>
               </div>
-              <div style="font-size: 9px; opacity: 0.7; margin-top: 10px;">👆 Click to flip</div>
             </div>
-          </div>
 
-          <!-- Back: Links -->
-          <div class="card-face card-back">
-            <div class="card-links-label">Social Links</div>
-            <div class="card-links" style="max-height: 200px; overflow-y: auto;">
-              ${linksHTML}
+            <!-- Back: Empty (no links in flip) -->
+            <div class="card-face card-back">
+              <div style="text-align: center; color: #999;">
+                <div style="font-size: 12px; font-weight: 600; margin-bottom: 20px;">Visit social links below</div>
+                <div style="font-size: 11px; color: #ccc;">onelink.itc-group.co.th</div>
+              </div>
             </div>
-            <div style="text-align: center; font-size: 9px; color: #ccc; margin-top: 10px;">onelink.itc-group.co.th</div>
           </div>
+        </div>
+
+        <!-- Links Section Below Card -->
+        <div class="links-section">
+          <div class="links-title">📱 Social Links</div>
+          ${linksHTML}
         </div>
       </div>
     </body>
