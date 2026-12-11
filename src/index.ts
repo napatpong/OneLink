@@ -445,6 +445,51 @@ function getEditorHTML(): string {
             <input type="url" id="avatar" placeholder="https://example.com/avatar.jpg">
           </div>
 
+          <h2 style="margin-top: 30px;">ตั้งค่า Card ด้านหน้า</h2>
+
+          <div class="form-group">
+            <label>ชื่อภาษาไทย</label>
+            <input type="text" id="thaiName" placeholder="นาย ชื่อ นามสกุล" value="นาย ณพัทธ์พงษ์ สุดสนอง">
+          </div>
+
+          <div class="form-group">
+            <label>บริษัท</label>
+            <input type="text" id="companyName" placeholder="ชื่อบริษัท" value="บริษัท ไอ.ที.ซี. (1993) จำกัด">
+          </div>
+
+          <div class="form-group">
+            <label>ขนาดตัวอักษร - ชื่อไทย</label>
+            <input type="range" id="thaiNameFontSize" min="8" max="16" value="9" style="width: 100%;">
+            <small id="thaiNameFontSizeDisplay">9px</small>
+          </div>
+
+          <div class="form-group">
+            <label>ขนาดตัวอักษร - ชื่อ</label>
+            <input type="range" id="nameFontSize" min="10" max="20" value="14" style="width: 100%;">
+            <small id="nameFontSizeDisplay">14px</small>
+          </div>
+
+          <div class="form-group">
+            <label>ขนาดตัวอักษร - Bio</label>
+            <input type="range" id="bioFontSize" min="8" max="14" value="10" style="width: 100%;">
+            <small id="bioFontSizeDisplay">10px</small>
+          </div>
+
+          <div class="form-group">
+            <label>จัดแนว ชื่อ</label>
+            <div style="display: flex; gap: 10px;">
+              <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-weight: normal;">
+                <input type="radio" name="nameAlign" value="center" checked> กลาง
+              </label>
+              <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-weight: normal;">
+                <input type="radio" name="nameAlign" value="left"> ซ้าย
+              </label>
+              <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-weight: normal;">
+                <input type="radio" name="nameAlign" value="right"> ขวา
+              </label>
+            </div>
+          </div>
+
           <h2 style="margin-top: 30px;">ลิงก์</h2>
           <div id="links-container"></div>
           <button class="btn-add" onclick="addLink()">+ เพิ่มลิงก์</button>
@@ -455,9 +500,9 @@ function getEditorHTML(): string {
             <div class="preview-card-inner">
               <div class="preview-card-face preview-card-front">
                 <div id="preview-avatar" style="width: 50px; height: 50px; background: rgba(255,255,255,0.3); border-radius: 50%; margin-bottom: 8px;"></div>
-                <div style="font-size: 9px; color: white; opacity: 0.9; margin-bottom: 2px;">นาย ณพัทธ์พงษ์ สุดสนอง</div>
-                <div id="preview-name" style="font-size: 14px; font-weight: 600; margin-bottom: 3px;">Your Name</div>
-                <div id="preview-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px;">Bio</div>
+                <div id="preview-thai-name" style="font-size: 9px; color: white; opacity: 0.9; margin-bottom: 2px;">นาย ณพัทธ์พงษ์ สุดสนอง</div>
+                <div id="preview-name" style="font-size: 14px; font-weight: 600; margin-bottom: 3px; text-align: center;">Your Name</div>
+                <div id="preview-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px; text-align: center;">Bio</div>
               </div>
               <div class="preview-card-face preview-card-back">
                 <div style="position: absolute; top: 10px; left: 10px; right: 10px;">
@@ -552,12 +597,24 @@ function getEditorHTML(): string {
         function updatePreview() {
           document.getElementById('preview-name').textContent = document.getElementById('displayName').value || 'Your Name';
           document.getElementById('preview-bio').textContent = document.getElementById('bio').value || 'Bio';
+          document.getElementById('preview-thai-name').textContent = document.getElementById('thaiName').value || 'นาย ชื่อ นามสกุล';
 
           const avatarElement = document.getElementById('preview-avatar');
           if (avatarElement && document.getElementById('avatar').value) {
             avatarElement.style.backgroundImage = 'url(' + document.getElementById('avatar').value + ')';
             avatarElement.style.backgroundSize = 'cover';
           }
+
+          const thaiNameFontSize = document.getElementById('thaiNameFontSize').value;
+          document.getElementById('preview-thai-name').style.fontSize = thaiNameFontSize + 'px';
+
+          const nameFontSize = document.getElementById('nameFontSize').value;
+          const nameAlign = document.querySelector('input[name="nameAlign"]:checked').value;
+          document.getElementById('preview-name').style.fontSize = nameFontSize + 'px';
+          document.getElementById('preview-name').style.textAlign = nameAlign;
+
+          const bioFontSize = document.getElementById('bioFontSize').value;
+          document.getElementById('preview-bio').style.fontSize = bioFontSize + 'px';
 
           const username = document.getElementById('username').value || 'yourname';
           const qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=' + encodeURIComponent('https://onelink.itc-group.co.th/' + username);
@@ -590,6 +647,12 @@ function getEditorHTML(): string {
             displayName: document.getElementById('displayName').value,
             bio: document.getElementById('bio').value,
             avatar: document.getElementById('avatar').value,
+            thaiName: document.getElementById('thaiName').value,
+            companyName: document.getElementById('companyName').value,
+            thaiNameFontSize: parseInt(document.getElementById('thaiNameFontSize').value),
+            nameFontSize: parseInt(document.getElementById('nameFontSize').value),
+            bioFontSize: parseInt(document.getElementById('bioFontSize').value),
+            nameAlign: document.querySelector('input[name="nameAlign"]:checked').value,
             links,
             theme: 'light'
           };
@@ -643,6 +706,21 @@ function getEditorHTML(): string {
               document.getElementById('displayName').value = profile.displayName;
               document.getElementById('bio').value = profile.bio;
               document.getElementById('avatar').value = profile.avatar;
+              document.getElementById('thaiName').value = profile.thaiName || 'นาย ณพัทธ์พงษ์ สุดสนอง';
+              document.getElementById('companyName').value = profile.companyName || 'บริษัท ไอ.ที.ซี. (1993) จำกัด';
+
+              document.getElementById('thaiNameFontSize').value = profile.thaiNameFontSize || 9;
+              document.getElementById('thaiNameFontSizeDisplay').textContent = (profile.thaiNameFontSize || 9) + 'px';
+
+              document.getElementById('nameFontSize').value = profile.nameFontSize || 14;
+              document.getElementById('nameFontSizeDisplay').textContent = (profile.nameFontSize || 14) + 'px';
+
+              document.getElementById('bioFontSize').value = profile.bioFontSize || 10;
+              document.getElementById('bioFontSizeDisplay').textContent = (profile.bioFontSize || 10) + 'px';
+
+              const align = profile.nameAlign || 'center';
+              document.querySelector('input[name="nameAlign"][value="' + align + '"]').checked = true;
+
               links = profile.links || [];
               renderLinks();
               updatePreview();
@@ -668,6 +746,29 @@ function getEditorHTML(): string {
         document.getElementById('username').addEventListener('keyup', () => updatePreview());
         document.getElementById('displayName').addEventListener('keyup', () => updatePreview());
         document.getElementById('bio').addEventListener('keyup', () => updatePreview());
+        document.getElementById('thaiName').addEventListener('keyup', () => updatePreview());
+        document.getElementById('companyName').addEventListener('keyup', () => updatePreview());
+        document.getElementById('avatar').addEventListener('change', () => updatePreview());
+
+        document.getElementById('thaiNameFontSize').addEventListener('input', (e) => {
+          document.getElementById('thaiNameFontSizeDisplay').textContent = e.target.value + 'px';
+          updatePreview();
+        });
+
+        document.getElementById('nameFontSize').addEventListener('input', (e) => {
+          document.getElementById('nameFontSizeDisplay').textContent = e.target.value + 'px';
+          updatePreview();
+        });
+
+        document.getElementById('bioFontSize').addEventListener('input', (e) => {
+          document.getElementById('bioFontSizeDisplay').textContent = e.target.value + 'px';
+          updatePreview();
+        });
+
+        document.querySelectorAll('input[name="nameAlign"]').forEach(radio => {
+          radio.addEventListener('change', () => updatePreview());
+        });
+
         document.getElementById('loadUsername').addEventListener('keypress', (e) => {
           if (e.key === 'Enter') loadProfile();
         });
