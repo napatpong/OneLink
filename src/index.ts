@@ -314,28 +314,46 @@ function getEditorHTML(): string {
           top: 20px;
         }
         .preview-card {
-          background: white;
-          border-radius: 10px;
-          overflow: hidden;
-          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          perspective: 1000px;
+          width: 100%;
+          height: 200px;
+          cursor: pointer;
         }
-        .preview-header {
+        .preview-card-inner {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          transition: transform 0.6s;
+          transform-style: preserve-3d;
+        }
+        .preview-card.flipped .preview-card-inner {
+          transform: rotateY(180deg);
+        }
+        .preview-card-face {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          backface-visibility: hidden;
+          display: flex;
+          flex-direction: column;
+          padding: 15px;
+          border-radius: 10px;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          font-size: 12px;
+        }
+        .preview-card-front {
           background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          padding: 20px;
           color: white;
+          align-items: center;
+          justify-content: center;
           text-align: center;
         }
-        .preview-avatar {
-          width: 60px;
-          height: 60px;
-          background: #ddd;
-          border-radius: 50%;
-          margin: 0 auto 10px;
+        .preview-card-back {
+          background: white;
+          transform: rotateY(180deg);
+          color: #333;
+          overflow-y: auto;
         }
-        .preview-name {
-          font-size: 18px;
-          font-weight: 600;
-          margin-bottom: 5px;
         }
         .preview-bio {
           font-size: 12px;
@@ -427,14 +445,17 @@ function getEditorHTML(): string {
         </div>
 
         <div class="preview">
-          <div class="preview-card">
-            <div class="preview-header">
-              <div class="preview-avatar" id="preview-avatar"></div>
-              <div class="preview-name" id="preview-name">Your Name</div>
-              <div class="preview-bio" id="preview-bio"></div>
+          <div class="preview-card" onclick="this.classList.toggle('flipped')">
+            <div class="preview-card-inner">
+              <div class="preview-card-face preview-card-front">
+                <div id="preview-name" style="font-size: 16px; font-weight: 600;">Your Name</div>
+                <div id="preview-bio" style="font-size: 11px; opacity: 0.9; margin-top: 5px;">Bio</div>
+                <div style="font-size: 10px; opacity: 0.7; margin-top: 10px;">👆 Click to flip</div>
+              </div>
+              <div class="preview-card-face preview-card-back">
+                <div id="preview-links"></div>
+              </div>
             </div>
-            <div class="preview-links" id="preview-links"></div>
-            <div class="preview-qr" id="preview-qr"></div>
           </div>
         </div>
       </div>
@@ -698,28 +719,87 @@ function getProfileHTML(profile: any): string {
           padding: 20px;
         }
         .profile-card {
-          background: white;
-          border-radius: 20px;
-          max-width: 400px;
+          perspective: 1000px;
           width: 100%;
-          overflow: hidden;
+          max-width: 400px;
+          height: 250px;
+          cursor: pointer;
+        }
+        .card-inner {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          transition: transform 0.6s;
+          transform-style: preserve-3d;
+        }
+        .profile-card.flipped .card-inner {
+          transform: rotateY(180deg);
+        }
+        .card-face {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          backface-visibility: hidden;
+          display: flex;
+          flex-direction: column;
+          padding: 20px;
+          border-radius: 15px;
           box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
         }
-        .header {
+        .card-front {
           background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          padding: 40px 20px;
-          text-align: center;
           color: white;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
         }
-        .avatar {
+        .card-back {
+          background: white;
+          transform: rotateY(180deg);
+          color: #333;
+          padding: 15px;
+        }
+        .card-avatar {
           width: 80px;
           height: 80px;
           background: white;
           border-radius: 50%;
-          margin: 0 auto 20px;
-          ${avatarStyle}
+          margin-bottom: 15px;
+          object-fit: cover;
         }
-        .name {
+        .card-name {
+          font-size: 20px;
+          font-weight: 700;
+          margin-bottom: 5px;
+        }
+        .card-company {
+          font-size: 12px;
+          opacity: 0.9;
+          margin-bottom: 2px;
+        }
+        .card-position {
+          font-size: 12px;
+          opacity: 0.9;
+          margin-bottom: 10px;
+        }
+        .card-contact {
+          font-size: 11px;
+          line-height: 1.6;
+        }
+        .card-contact-item {
+          margin-bottom: 8px;
+        }
+        .card-links {
+          margin-top: 10px;
+          padding-top: 10px;
+          border-top: 1px solid #eee;
+        }
+        .card-links-label {
+          font-size: 10px;
+          color: #999;
+          margin-bottom: 5px;
+          text-transform: uppercase;
+        }
           font-size: 24px;
           font-weight: 700;
           margin-bottom: 8px;
@@ -765,19 +845,31 @@ function getProfileHTML(profile: any): string {
       </style>
     </head>
     <body>
-      <div class="profile-card">
-        <div class="header">
-          <div class="avatar"></div>
-          <div class="name">${profile.displayName}</div>
-          <div class="bio">${profile.bio}</div>
-        </div>
+      <div class="profile-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <!-- Front: Business Card -->
+          <div class="card-face card-front" style="background-image: url('${profile.avatar}'); background-size: cover; background-position: center;">
+            <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));"></div>
+            <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+              ${profile.avatar ? `<img src="${profile.avatar}" class="card-avatar" alt="Avatar">` : '<div class="card-avatar" style="background: rgba(255,255,255,0.3);"></div>'}
+              <div class="card-name">${profile.displayName}</div>
+              <div class="card-bio" style="font-size: 11px; opacity: 0.9; margin-bottom: 15px; max-width: 90%;">${profile.bio || 'Digital Link Hub'}</div>
+              <div class="card-contact" style="text-align: center; font-size: 10px;">
+                ${profile.links.find((l: any) => l.platform === 'Phone')?.url ? `<div class="card-contact-item">☎ ${profile.links.find((l: any) => l.platform === 'Phone').url}</div>` : ''}
+                ${profile.links.find((l: any) => l.platform === 'Email')?.url ? `<div class="card-contact-item">📧 ${profile.links.find((l: any) => l.platform === 'Email').url.replace('mailto:', '')}</div>` : ''}
+              </div>
+              <div style="font-size: 9px; opacity: 0.7; margin-top: 10px;">👆 Click to flip</div>
+            </div>
+          </div>
 
-        <div class="links">
-          ${linksHTML}
-        </div>
-
-        <div class="footer">
-          Made with ❤️ by Napatpong
+          <!-- Back: Links -->
+          <div class="card-face card-back">
+            <div class="card-links-label">Social Links</div>
+            <div class="card-links" style="max-height: 200px; overflow-y: auto;">
+              ${linksHTML}
+            </div>
+            <div style="text-align: center; font-size: 9px; color: #ccc; margin-top: 10px;">onelink.itc-group.co.th</div>
+          </div>
         </div>
       </div>
     </body>
