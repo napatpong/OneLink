@@ -346,21 +346,23 @@ function getEditorHTML(): string {
         .preview-link {
           display: flex;
           align-items: center;
-          gap: 12px;
+          justify-content: center;
+          gap: 8px;
           padding: 15px;
           margin-bottom: 12px;
           border-radius: 10px;
           text-decoration: none;
           color: white;
           font-weight: 600;
-          text-align: left;
+          text-align: center;
           font-size: 13px;
           transition: transform 0.2s, box-shadow 0.2s;
         }
         .preview-link::before {
           content: attr(data-icon);
-          font-size: 24px;
-          flex-shrink: 0;
+          font-size: 20px;
+          margin-right: 8px;
+          order: -1;
         }
         .preview-qr {
           text-align: center;
@@ -671,7 +673,7 @@ function getProfileHTML(profile: any): string {
     const platform = linkPlatforms[link.platform] || { icon: '🔗', color: '#667eea' };
     const formattedUrl = formatUrl(link.url, link.platform);
     const displayText = link.title || link.platform;
-    return `<a href="${formattedUrl}" target="_blank" class="link" style="background-color: ${platform.color};">${platform.icon} ${displayText}</a>`;
+    return `<a href="${formattedUrl}" target="_blank" class="link" style="background-color: ${platform.color};" data-icon="${platform.icon}">${displayText}</a>`;
   }).join('');
 
   const avatarStyle = profile.avatar ? `background-image: url('${profile.avatar}'); background-size: cover;` : '';
@@ -729,7 +731,10 @@ function getProfileHTML(profile: any): string {
           padding: 20px;
         }
         .link {
-          display: block;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
           padding: 15px;
           margin-bottom: 12px;
           border-radius: 10px;
@@ -738,6 +743,12 @@ function getProfileHTML(profile: any): string {
           font-weight: 600;
           text-align: center;
           transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .link::before {
+          content: attr(data-icon);
+          font-size: 20px;
+          margin-right: 8px;
+          order: -1;
         }
         .link:hover {
           transform: translateY(-2px);
