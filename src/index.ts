@@ -452,6 +452,20 @@ function getEditorHTML(): string {
                 <div id="preview-contact" style="font-size: 9px; line-height: 1.4;"></div>
               </div>
               <div class="preview-card-face preview-card-back">
+                <div>
+                  <div style="font-size: 10px; font-weight: 600; margin-bottom: 6px;">I.T.C. (1993) Co., Ltd.</div>
+                  <div style="font-size: 7px; line-height: 1.4;">
+                    <div>☎ 089-213-1300</div>
+                    <div>📧 napatpong.s@itc-group.co.th</div>
+                    <div style="margin-top: 4px;">
+                      <span>FB: napatpong</span> |
+                      <span>Line: napatp0ng</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="position: absolute; bottom: 8px; right: 8px; width: 50px; height: 50px;">
+                  <img id="preview-card-back-qr" src="" style="width: 100%; height: 100%; object-fit: contain;" alt="QR Code">
+                </div>
               </div>
             </div>
           </div>
@@ -525,6 +539,13 @@ function getEditorHTML(): string {
           if (emailLink?.url) contactHtml += '📧 ' + emailLink.url.replace('mailto:', '');
           document.getElementById('preview-contact').innerHTML = contactHtml;
 
+          const username = document.getElementById('username').value || 'yourname';
+          const qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=' + encodeURIComponent('https://onelink.itc-group.co.th/' + username);
+          const qrElement = document.getElementById('preview-card-back-qr');
+          if (qrElement) {
+            qrElement.src = qrCodeUrl;
+          }
+
           const linksHtml = links.map(link => {
             const platform = linkPlatforms.find(p => p.name === link.platform);
             const displayText = link.title || (platform ? link.platform : 'Link');
@@ -534,7 +555,7 @@ function getEditorHTML(): string {
           }).join('');
           document.getElementById('preview-links').innerHTML = linksHtml;
 
-          document.getElementById('url-preview').textContent = document.getElementById('username').value || 'yourname';
+          document.getElementById('url-preview').textContent = username;
         }
 
         async function saveProfile() {
