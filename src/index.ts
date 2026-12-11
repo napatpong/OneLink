@@ -446,15 +446,22 @@ function getEditorHTML(): string {
           <div class="preview-card" onclick="this.classList.toggle('flipped')">
             <div class="preview-card-inner">
               <div class="preview-card-face preview-card-front">
-                <div id="preview-name" style="font-size: 16px; font-weight: 600;">Your Name</div>
-                <div id="preview-bio" style="font-size: 11px; opacity: 0.9; margin-top: 5px;">Bio</div>
-                <div style="font-size: 10px; opacity: 0.7; margin-top: 10px;">👆 Click to flip</div>
+                <div id="preview-avatar" style="width: 50px; height: 50px; background: rgba(255,255,255,0.3); border-radius: 50%; margin-bottom: 8px;"></div>
+                <div id="preview-name" style="font-size: 14px; font-weight: 600; margin-bottom: 3px;">Your Name</div>
+                <div id="preview-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px;">Bio</div>
+                <div id="preview-contact" style="font-size: 9px; line-height: 1.4;"></div>
+                <div style="font-size: 8px; opacity: 0.6; margin-top: 8px;">👆 Click to flip</div>
               </div>
               <div class="preview-card-face preview-card-back">
-                <div id="preview-links"></div>
+                <div style="text-align: center; color: #999; font-size: 11px;">
+                  <div style="font-weight: 600; margin-bottom: 15px;">Visit social links below</div>
+                  <div style="color: #ccc; font-size: 9px;">onelink.itc-group.co.th</div>
+                </div>
               </div>
             </div>
           </div>
+          <div style="margin-top: 15px; color: white; font-size: 12px; text-align: center;">📱 Social Links</div>
+          <div id="preview-links" style="margin-top: 10px;"></div>
         </div>
       </div>
 
@@ -508,13 +515,20 @@ function getEditorHTML(): string {
 
         function updatePreview() {
           document.getElementById('preview-name').textContent = document.getElementById('displayName').value || 'Your Name';
-          document.getElementById('preview-bio').textContent = document.getElementById('bio').value;
+          document.getElementById('preview-bio').textContent = document.getElementById('bio').value || 'Bio';
 
           const avatarElement = document.getElementById('preview-avatar');
           if (avatarElement && document.getElementById('avatar').value) {
             avatarElement.style.backgroundImage = 'url(' + document.getElementById('avatar').value + ')';
             avatarElement.style.backgroundSize = 'cover';
           }
+
+          const phoneLink = links.find(l => l.platform === 'Phone');
+          const emailLink = links.find(l => l.platform === 'Email');
+          let contactHtml = '';
+          if (phoneLink?.url) contactHtml += '☎ ' + phoneLink.url + '<br>';
+          if (emailLink?.url) contactHtml += '📧 ' + emailLink.url.replace('mailto:', '');
+          document.getElementById('preview-contact').innerHTML = contactHtml;
 
           const linksHtml = links.map(link => {
             const platform = linkPlatforms.find(p => p.name === link.platform);
