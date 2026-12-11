@@ -213,50 +213,51 @@ function getEditorHTML(): string {
         }
         .navbar {
           background: white;
-          padding: 15px 20px;
+          padding: 10px 15px;
           box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
           display: flex;
           justify-content: space-between;
           align-items: center;
         }
         .navbar h1 {
-          font-size: 24px;
+          font-size: 20px;
           color: #667eea;
         }
         .container {
           display: grid;
           grid-template-columns: 1fr 350px;
-          gap: 20px;
-          padding: 20px;
+          gap: 15px;
+          padding: 15px;
           max-width: 1200px;
           margin: 0 auto;
         }
         .editor-section {
           background: white;
-          padding: 30px;
+          padding: 20px;
           border-radius: 10px;
           box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
         .form-group {
-          margin-bottom: 20px;
+          margin-bottom: 12px;
         }
         label {
           display: block;
-          margin-bottom: 8px;
+          margin-bottom: 4px;
           font-weight: 600;
           color: #333;
+          font-size: 13px;
         }
         input, textarea {
           width: 100%;
-          padding: 12px;
+          padding: 8px;
           border: 1px solid #ddd;
-          border-radius: 8px;
-          font-size: 14px;
+          border-radius: 6px;
+          font-size: 13px;
           font-family: inherit;
         }
         textarea {
           resize: vertical;
-          min-height: 100px;
+          min-height: 70px;
         }
         input:focus, textarea:focus {
           outline: none;
@@ -284,13 +285,13 @@ function getEditorHTML(): string {
           cursor: pointer;
         }
         button {
-          padding: 12px 24px;
+          padding: 8px 16px;
           background: #667eea;
           color: white;
           border: none;
-          border-radius: 8px;
+          border-radius: 6px;
           cursor: pointer;
-          font-size: 14px;
+          font-size: 13px;
           font-weight: 600;
         }
         button:hover {
@@ -360,8 +361,9 @@ function getEditorHTML(): string {
           font-size: 12px;
         }
         h2 {
-          margin-bottom: 20px;
-          font-size: 20px;
+          margin-bottom: 10px;
+          margin-top: 10px;
+          font-size: 16px;
         }
       </style>
     </head>
