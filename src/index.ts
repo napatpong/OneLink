@@ -337,7 +337,6 @@ function getEditorHTML(): string {
           display: flex;
           flex-direction: column;
           padding: 15px;
-          border-radius: 10px;
           box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
           font-size: 12px;
         }
@@ -347,14 +346,12 @@ function getEditorHTML(): string {
           align-items: center;
           justify-content: center;
           text-align: center;
-          border-radius: 10px;
         }
         .preview-card-back {
           background: white;
           transform: rotateY(180deg);
           color: #333;
           overflow-y: auto;
-          border-radius: 10px;
         }
         .preview-bio {
           font-size: 12px;
@@ -744,7 +741,6 @@ function getProfileHTML(profile: any): string {
           display: flex;
           flex-direction: column;
           padding: 20px;
-          border-radius: 15px;
           box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
         }
         .card-front {
@@ -753,14 +749,12 @@ function getProfileHTML(profile: any): string {
           align-items: center;
           justify-content: center;
           text-align: center;
-          border-radius: 15px;
         }
         .card-back {
           background: white;
           transform: rotateY(180deg);
           color: #333;
           padding: 20px;
-          border-radius: 15px;
         }
         .card-avatar {
           width: 80px;
