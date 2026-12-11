@@ -456,6 +456,7 @@ function getEditorHTML(): string {
             </div>
           </div>
           <div id="preview-links" style="margin-top: 15px;"></div>
+          <div id="preview-qr" style="text-align: center; padding: 15px; border-top: 1px solid #eee; margin-top: 15px;"></div>
         </div>
       </div>
 
