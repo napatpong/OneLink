@@ -37,7 +37,7 @@ app.get('/api/profile/:username', async (c) => {
 
 app.post('/api/profile', async (c) => {
   const body = await c.req.json();
-  const { username, displayName, bio, avatar, links, theme } = body;
+  const { username, displayName, bio, avatar, thaiName, companyName, phone, email, facebook, instagram, line, youtube, thaiNameFontSize, nameFontSize, bioFontSize, backFontSize, nameAlign, links, theme } = body;
 
   if (!username || !displayName) {
     return c.json({ error: 'Username and display name are required' }, 400);
@@ -48,6 +48,19 @@ app.post('/api/profile', async (c) => {
     displayName,
     bio: bio || '',
     avatar: avatar || '',
+    thaiName: thaiName || '',
+    companyName: companyName || '',
+    phone: phone || '',
+    email: email || '',
+    facebook: facebook || '',
+    instagram: instagram || '',
+    line: line || '',
+    youtube: youtube || '',
+    thaiNameFontSize: thaiNameFontSize || 9,
+    nameFontSize: nameFontSize || 14,
+    bioFontSize: bioFontSize || 10,
+    backFontSize: backFontSize || 8,
+    nameAlign: nameAlign || 'center',
     links: links || [],
     theme: theme || 'light',
     createdAt: new Date().toISOString(),
