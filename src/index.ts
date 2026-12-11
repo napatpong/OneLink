@@ -452,9 +452,6 @@ function getEditorHTML(): string {
                 <div id="preview-contact" style="font-size: 9px; line-height: 1.4;"></div>
               </div>
               <div class="preview-card-face preview-card-back">
-                <div style="text-align: center; color: #999; font-size: 11px;">
-                  <div style="font-weight: 600;">Visit social links below</div>
-                </div>
               </div>
             </div>
           </div>
@@ -824,13 +821,6 @@ function getProfileHTML(profile: any): string {
           width: 100%;
           max-width: 400px;
         }
-        .links-title {
-          text-align: center;
-          color: white;
-          margin-bottom: 15px;
-          font-size: 14px;
-          font-weight: 600;
-        }
         .link {
           display: flex;
           align-items: center;
@@ -876,18 +866,14 @@ function getProfileHTML(profile: any): string {
               </div>
             </div>
 
-            <!-- Back: Empty (no links in flip) -->
+            <!-- Back: Empty -->
             <div class="card-face card-back">
-              <div style="text-align: center; color: #999;">
-                <div style="font-size: 11px; font-weight: 600;">Visit social links below</div>
-              </div>
             </div>
           </div>
         </div>
 
         <!-- Links Section Below Card -->
         <div class="links-section">
-          <div class="links-title">📱 Social Links</div>
           ${linksHTML}
         </div>
       </div>
