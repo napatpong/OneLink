@@ -450,18 +450,15 @@ function getEditorHTML(): string {
                 <div id="preview-name" style="font-size: 14px; font-weight: 600; margin-bottom: 3px;">Your Name</div>
                 <div id="preview-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px;">Bio</div>
                 <div id="preview-contact" style="font-size: 9px; line-height: 1.4;"></div>
-                <div style="font-size: 8px; opacity: 0.6; margin-top: 8px;">👆 Click to flip</div>
               </div>
               <div class="preview-card-face preview-card-back">
                 <div style="text-align: center; color: #999; font-size: 11px;">
-                  <div style="font-weight: 600; margin-bottom: 15px;">Visit social links below</div>
-                  <div style="color: #ccc; font-size: 9px;">onelink.itc-group.co.th</div>
+                  <div style="font-weight: 600;">Visit social links below</div>
                 </div>
               </div>
             </div>
           </div>
-          <div style="margin-top: 15px; color: white; font-size: 12px; text-align: center;">📱 Social Links</div>
-          <div id="preview-links" style="margin-top: 10px;"></div>
+          <div id="preview-links" style="margin-top: 15px;"></div>
         </div>
       </div>
 
