@@ -367,9 +367,11 @@ function getEditorHTML(): string {
     <body>
       <div class="navbar">
         <h1>🔗 OneLink Editor</h1>
-        <div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <input type="text" id="loadUsername" placeholder="โหลด profile..." style="padding: 10px 15px; border: 1px solid #ddd; border-radius: 5px; width: 150px; font-family: inherit;">
+          <button onclick="loadProfile()" style="background: #34b7f1; margin: 0;">โหลด</button>
           <button onclick="saveProfile()">บันทึก</button>
-          <button onclick="previewProfile()" style="background: #51cf66; margin-left: 10px;">ดูตัวอย่าง</button>
+          <button onclick="previewProfile()" style="background: #51cf66; margin-left: 0;">ดูตัวอย่าง</button>
         </div>
       </div>
 
@@ -534,6 +536,33 @@ function getEditorHTML(): string {
           }
         }
 
+        async function loadProfile() {
+          const username = document.getElementById('loadUsername').value.trim();
+          if (!username) {
+            alert('กรุณากรอก Username ที่ต้องการโหลด');
+            return;
+          }
+
+          try {
+            const response = await fetch('/api/profile/' + username);
+            if (response.ok) {
+              const profile = await response.json();
+              document.getElementById('username').value = profile.username;
+              document.getElementById('displayName').value = profile.displayName;
+              document.getElementById('bio').value = profile.bio;
+              document.getElementById('avatar').value = profile.avatar;
+              links = profile.links || [];
+              renderLinks();
+              alert('โหลด Profile สำเร็จ!');
+            } else {
+              alert('ไม่พบ Profile นี้');
+            }
+          } catch (error) {
+            console.error('Error:', error);
+            alert('เกิดข้อผิดพลาด: ' + error.message);
+          }
+        }
+
         function previewProfile() {
           const username = document.getElementById('username').value;
           if (username) {
@@ -546,6 +575,9 @@ function getEditorHTML(): string {
         document.getElementById('username').addEventListener('keyup', () => updatePreview());
         document.getElementById('displayName').addEventListener('keyup', () => updatePreview());
         document.getElementById('bio').addEventListener('keyup', () => updatePreview());
+        document.getElementById('loadUsername').addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') loadProfile();
+        });
 
         addLink();
       </script>
