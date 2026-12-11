@@ -916,12 +916,9 @@ function getProfileHTML(profile: any): string {
               <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));"></div>
               <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
                 ${profile.avatar ? `<img src="${profile.avatar}" class="card-avatar" alt="Avatar">` : '<div class="card-avatar" style="background: rgba(255,255,255,0.3);"></div>'}
+                <div style="font-size: 11px; color: white; opacity: 0.95; margin-bottom: 3px;">นาย ณพัทธ์พงษ์ สุดสนอง</div>
                 <div class="card-name">${profile.displayName}</div>
                 <div class="card-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px; max-width: 90%;">${profile.bio || 'Digital Link Hub'}</div>
-                <div class="card-contact" style="text-align: center; font-size: 9px;">
-                  ${profile.links.find((l: any) => l.platform === 'Phone')?.url ? `<div class="card-contact-item">☎ ${profile.links.find((l: any) => l.platform === 'Phone').url}</div>` : ''}
-                  ${profile.links.find((l: any) => l.platform === 'Email')?.url ? `<div class="card-contact-item">📧 ${profile.links.find((l: any) => l.platform === 'Email').url.replace('mailto:', '')}</div>` : ''}
-                </div>
               </div>
             </div>
 
