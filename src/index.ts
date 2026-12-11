@@ -873,15 +873,13 @@ function getProfileHTML(profile: any): string {
                   ${profile.links.find((l: any) => l.platform === 'Phone')?.url ? `<div class="card-contact-item">☎ ${profile.links.find((l: any) => l.platform === 'Phone').url}</div>` : ''}
                   ${profile.links.find((l: any) => l.platform === 'Email')?.url ? `<div class="card-contact-item">📧 ${profile.links.find((l: any) => l.platform === 'Email').url.replace('mailto:', '')}</div>` : ''}
                 </div>
-                <div style="font-size: 9px; opacity: 0.7; margin-top: 10px;">👆 Click to flip</div>
               </div>
             </div>
 
             <!-- Back: Empty (no links in flip) -->
             <div class="card-face card-back">
               <div style="text-align: center; color: #999;">
-                <div style="font-size: 12px; font-weight: 600; margin-bottom: 20px;">Visit social links below</div>
-                <div style="font-size: 11px; color: #ccc;">onelink.itc-group.co.th</div>
+                <div style="font-size: 11px; font-weight: 600;">Visit social links below</div>
               </div>
             </div>
           </div>
