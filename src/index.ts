@@ -18,19 +18,12 @@ app.get('/', async (c) => {
   return c.html(getLandingHTML());
 });
 
-// Get profile page
-app.get('/:username', async (c) => {
-  const username = c.req.param('username');
-  const profile = await getProfile(c.env.PROFILES, username);
-
-  if (!profile) {
-    return c.json({ error: 'Profile not found' }, 404);
-  }
-
-  return c.html(getProfileHTML(profile));
+// Editor page (must come before /:username route)
+app.get('/app', async (c) => {
+  return c.html(getEditorHTML());
 });
 
-// API: Get profile
+// API routes (must come before /:username route)
 app.get('/api/profile/:username', async (c) => {
   const username = c.req.param('username');
   const profile = await getProfile(c.env.PROFILES, username);
@@ -42,7 +35,6 @@ app.get('/api/profile/:username', async (c) => {
   return c.json(profile);
 });
 
-// API: Create/Update profile
 app.post('/api/profile', async (c) => {
   const body = await c.req.json();
   const { username, displayName, bio, avatar, links, theme } = body;
@@ -66,7 +58,6 @@ app.post('/api/profile', async (c) => {
   return c.json({ success: true, profile });
 });
 
-// API: Get QR Code
 app.get('/api/qrcode/:username', async (c) => {
   const username = c.req.param('username');
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://onelink.itc-group.co.th/${encodeURIComponent(username)}`;
@@ -75,9 +66,16 @@ app.get('/api/qrcode/:username', async (c) => {
   return c.redirect(qrUrl);
 });
 
-// Editor page
-app.get('/app', async (c) => {
-  return c.html(getEditorHTML());
+// Get profile page (must come last due to wildcard :username parameter)
+app.get('/:username', async (c) => {
+  const username = c.req.param('username');
+  const profile = await getProfile(c.env.PROFILES, username);
+
+  if (!profile) {
+    return c.json({ error: 'Profile not found' }, 404);
+  }
+
+  return c.html(getProfileHTML(profile));
 });
 
 export default app;
