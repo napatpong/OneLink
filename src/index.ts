@@ -347,13 +347,14 @@ function getEditorHTML(): string {
           align-items: center;
           justify-content: center;
           text-align: center;
+          border-radius: 10px;
         }
         .preview-card-back {
           background: white;
           transform: rotateY(180deg);
           color: #333;
           overflow-y: auto;
-        }
+          border-radius: 10px;
         }
         .preview-bio {
           font-size: 12px;
@@ -752,12 +753,14 @@ function getProfileHTML(profile: any): string {
           align-items: center;
           justify-content: center;
           text-align: center;
+          border-radius: 15px;
         }
         .card-back {
           background: white;
           transform: rotateY(180deg);
           color: #333;
-          padding: 15px;
+          padding: 20px;
+          border-radius: 15px;
         }
         .card-avatar {
           width: 80px;
