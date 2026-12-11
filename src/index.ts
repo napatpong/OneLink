@@ -705,6 +705,8 @@ function getProfileHTML(profile: any): string {
     return `<a href="${formattedUrl}" target="_blank" class="link" style="background-color: ${platform.color};"><i class="${platform.icon}"></i>${displayText}</a>`;
   }).join('');
 
+  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent('https://onelink.itc-group.co.th/' + profile.username)}`;
+
   const avatarStyle = profile.avatar ? `background-image: url('${profile.avatar}'); background-size: cover;` : '';
 
   return `
@@ -867,8 +869,22 @@ function getProfileHTML(profile: any): string {
               </div>
             </div>
 
-            <!-- Back: Empty -->
+            <!-- Back: Business Info -->
             <div class="card-face card-back">
+              <div>
+                <div style="font-size: 11px; font-weight: 600; margin-bottom: 8px;">I.T.C. (1993) Co., Ltd.</div>
+                <div style="font-size: 8px; line-height: 1.6;">
+                  <div>☎ 089-213-1300</div>
+                  <div>📧 napatpong.s@itc-group.co.th</div>
+                  <div style="margin-top: 5px;">
+                    <span>FB: napatpong</span> |
+                    <span>Line: napatp0ng</span>
+                  </div>
+                </div>
+              </div>
+              <div style="position: absolute; bottom: 10px; right: 10px; width: 60px; height: 60px;">
+                <img src="${qrCodeUrl}" style="width: 100%; height: 100%; object-fit: contain;" alt="QR Code">
+              </div>
             </div>
           </div>
         </div>
