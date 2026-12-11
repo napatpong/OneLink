@@ -458,89 +458,6 @@ function getEditorHTML(): string {
             <input type="url" id="avatar" placeholder="https://example.com/avatar.jpg">
           </div>
 
-          <h2 style="margin-top: 30px;">ตั้งค่า Card ด้านหน้า</h2>
-
-          <div class="form-group">
-            <label>ชื่อภาษาไทย</label>
-            <input type="text" id="thaiName" placeholder="นาย ชื่อ นามสกุล" value="นาย ณพัทธ์พงษ์ สุดสนอง">
-          </div>
-
-          <div class="form-group">
-            <label>บริษัท</label>
-            <input type="text" id="companyName" placeholder="ชื่อบริษัท" value="บริษัท ไอ.ที.ซี. (1993) จำกัด">
-          </div>
-
-          <div class="form-group">
-            <label>ขนาดตัวอักษร - ชื่อไทย</label>
-            <input type="range" id="thaiNameFontSize" min="8" max="16" value="9" style="width: 100%;">
-            <small id="thaiNameFontSizeDisplay">9px</small>
-          </div>
-
-          <div class="form-group">
-            <label>ขนาดตัวอักษร - ชื่อ</label>
-            <input type="range" id="nameFontSize" min="10" max="20" value="14" style="width: 100%;">
-            <small id="nameFontSizeDisplay">14px</small>
-          </div>
-
-          <div class="form-group">
-            <label>ขนาดตัวอักษร - Bio</label>
-            <input type="range" id="bioFontSize" min="8" max="14" value="10" style="width: 100%;">
-            <small id="bioFontSizeDisplay">10px</small>
-          </div>
-
-          <div class="form-group">
-            <label>จัดแนว ชื่อ</label>
-            <div style="display: flex; gap: 10px;">
-              <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-weight: normal;">
-                <input type="radio" name="nameAlign" value="center" checked> กลาง
-              </label>
-              <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-weight: normal;">
-                <input type="radio" name="nameAlign" value="left"> ซ้าย
-              </label>
-              <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-weight: normal;">
-                <input type="radio" name="nameAlign" value="right"> ขวา
-              </label>
-            </div>
-          </div>
-
-          <h2 style="margin-top: 30px;">ตั้งค่า Card ด้านหลัง</h2>
-
-          <div class="form-group">
-            <label>เบอร์โทรศัพท์</label>
-            <input type="text" id="phone" placeholder="089-213-1300" value="089-213-1300">
-          </div>
-
-          <div class="form-group">
-            <label>อีเมล</label>
-            <input type="email" id="email" placeholder="napatpong.s@itc-group.co.th" value="napatpong.s@itc-group.co.th">
-          </div>
-
-          <div class="form-group">
-            <label>Facebook</label>
-            <input type="text" id="facebook" placeholder="napatpong" value="napatpong">
-          </div>
-
-          <div class="form-group">
-            <label>Instagram</label>
-            <input type="text" id="instagram" placeholder="napatp0ng" value="napatp0ng">
-          </div>
-
-          <div class="form-group">
-            <label>Line</label>
-            <input type="text" id="line" placeholder="napatp0ng" value="napatp0ng">
-          </div>
-
-          <div class="form-group">
-            <label>YouTube</label>
-            <input type="text" id="youtube" placeholder="napatp0ng" value="napatp0ng">
-          </div>
-
-          <div class="form-group">
-            <label>ขนาดตัวอักษร - ด้านหลัง</label>
-            <input type="range" id="backFontSize" min="6" max="12" value="8" style="width: 100%;">
-            <small id="backFontSizeDisplay">8px</small>
-          </div>
-
           <h2 style="margin-top: 30px;">ลิงก์</h2>
           <div id="links-container"></div>
           <button class="btn-add" onclick="addLink()">+ เพิ่มลิงก์</button>
@@ -551,9 +468,9 @@ function getEditorHTML(): string {
             <div class="preview-card-inner">
               <div class="preview-card-face preview-card-front">
                 <div id="preview-avatar" style="width: 50px; height: 50px; background: rgba(255,255,255,0.3); border-radius: 50%; margin-bottom: 8px;"></div>
-                <div id="preview-thai-name" style="font-size: 9px; color: white; opacity: 0.9; margin-bottom: 2px;">นาย ณพัทธ์พงษ์ สุดสนอง</div>
-                <div id="preview-name" style="font-size: 14px; font-weight: 600; margin-bottom: 3px; text-align: center;">Your Name</div>
-                <div id="preview-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px; text-align: center;">Bio</div>
+                <div style="font-size: 9px; color: white; opacity: 0.9; margin-bottom: 2px;">นาย ณพัทธ์พงษ์ สุดสนอง</div>
+                <div id="preview-name" style="font-size: 14px; font-weight: 600; margin-bottom: 3px;">Your Name</div>
+                <div id="preview-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px;">Bio</div>
               </div>
               <div class="preview-card-face preview-card-back">
                 <div style="position: absolute; top: 10px; left: 10px; right: 10px;">
@@ -648,7 +565,6 @@ function getEditorHTML(): string {
         function updatePreview() {
           document.getElementById('preview-name').textContent = document.getElementById('displayName').value || 'Your Name';
           document.getElementById('preview-bio').textContent = document.getElementById('bio').value || 'Bio';
-          document.getElementById('preview-thai-name').textContent = document.getElementById('thaiName').value || 'นาย ชื่อ นามสกุล';
 
           const avatarElement = document.getElementById('preview-avatar');
           if (avatarElement && document.getElementById('avatar').value) {
@@ -656,32 +572,11 @@ function getEditorHTML(): string {
             avatarElement.style.backgroundSize = 'cover';
           }
 
-          const thaiNameFontSize = document.getElementById('thaiNameFontSize').value;
-          document.getElementById('preview-thai-name').style.fontSize = thaiNameFontSize + 'px';
-
-          const nameFontSize = document.getElementById('nameFontSize').value;
-          const nameAlign = document.querySelector('input[name="nameAlign"]:checked').value;
-          document.getElementById('preview-name').style.fontSize = nameFontSize + 'px';
-          document.getElementById('preview-name').style.textAlign = nameAlign;
-
-          const bioFontSize = document.getElementById('bioFontSize').value;
-          document.getElementById('preview-bio').style.fontSize = bioFontSize + 'px';
-          document.getElementById('preview-bio').style.textAlign = nameAlign;
-
           const username = document.getElementById('username').value || 'yourname';
           const qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=' + encodeURIComponent('https://onelink.itc-group.co.th/' + username);
           const qrElement = document.getElementById('preview-card-back-qr');
           if (qrElement) {
             qrElement.src = qrCodeUrl;
-          }
-
-          const backFontSize = document.getElementById('backFontSize').value;
-          const previewBackElement = document.querySelector('.preview-card-back');
-          if (previewBackElement) {
-            const backInfoDiv = previewBackElement.querySelector('[style*="font-size"]');
-            if (backInfoDiv) {
-              backInfoDiv.style.fontSize = backFontSize + 'px';
-            }
           }
 
           const linksHtml = links.map(link => {
@@ -708,19 +603,6 @@ function getEditorHTML(): string {
             displayName: document.getElementById('displayName').value,
             bio: document.getElementById('bio').value,
             avatar: document.getElementById('avatar').value,
-            thaiName: document.getElementById('thaiName').value,
-            companyName: document.getElementById('companyName').value,
-            phone: document.getElementById('phone').value,
-            email: document.getElementById('email').value,
-            facebook: document.getElementById('facebook').value,
-            instagram: document.getElementById('instagram').value,
-            line: document.getElementById('line').value,
-            youtube: document.getElementById('youtube').value,
-            thaiNameFontSize: parseInt(document.getElementById('thaiNameFontSize').value),
-            nameFontSize: parseInt(document.getElementById('nameFontSize').value),
-            bioFontSize: parseInt(document.getElementById('bioFontSize').value),
-            backFontSize: parseInt(document.getElementById('backFontSize').value),
-            nameAlign: document.querySelector('input[name="nameAlign"]:checked').value,
             links,
             theme: 'light'
           };
@@ -733,11 +615,9 @@ function getEditorHTML(): string {
             });
 
             if (response.ok) {
-              alert('✅ บันทึก Profile สำเร็จ!');
               generateQRCode(username);
             } else {
-              alert('❌ เกิดข้อผิดพลาด: ' + response.status);
-            }
+              alert('เกิดข้อผิดพลาด');
             }
           } catch (error) {
             console.error('Error:', error);
@@ -776,31 +656,6 @@ function getEditorHTML(): string {
               document.getElementById('displayName').value = profile.displayName;
               document.getElementById('bio').value = profile.bio;
               document.getElementById('avatar').value = profile.avatar;
-              document.getElementById('thaiName').value = profile.thaiName || 'นาย ณพัทธ์พงษ์ สุดสนอง';
-              document.getElementById('companyName').value = profile.companyName || 'บริษัท ไอ.ที.ซี. (1993) จำกัด';
-
-              document.getElementById('thaiNameFontSize').value = profile.thaiNameFontSize || 9;
-              document.getElementById('thaiNameFontSizeDisplay').textContent = (profile.thaiNameFontSize || 9) + 'px';
-
-              document.getElementById('nameFontSize').value = profile.nameFontSize || 14;
-              document.getElementById('nameFontSizeDisplay').textContent = (profile.nameFontSize || 14) + 'px';
-
-              document.getElementById('bioFontSize').value = profile.bioFontSize || 10;
-              document.getElementById('bioFontSizeDisplay').textContent = (profile.bioFontSize || 10) + 'px';
-
-              document.getElementById('phone').value = profile.phone || '089-213-1300';
-              document.getElementById('email').value = profile.email || 'napatpong.s@itc-group.co.th';
-              document.getElementById('facebook').value = profile.facebook || 'napatpong';
-              document.getElementById('instagram').value = profile.instagram || 'napatp0ng';
-              document.getElementById('line').value = profile.line || 'napatp0ng';
-              document.getElementById('youtube').value = profile.youtube || 'napatp0ng';
-
-              document.getElementById('backFontSize').value = profile.backFontSize || 8;
-              document.getElementById('backFontSizeDisplay').textContent = (profile.backFontSize || 8) + 'px';
-
-              const align = profile.nameAlign || 'center';
-              document.querySelector('input[name="nameAlign"][value="' + align + '"]').checked = true;
-
               links = profile.links || [];
               renderLinks();
               updatePreview();
@@ -826,40 +681,6 @@ function getEditorHTML(): string {
         document.getElementById('username').addEventListener('keyup', () => updatePreview());
         document.getElementById('displayName').addEventListener('keyup', () => updatePreview());
         document.getElementById('bio').addEventListener('keyup', () => updatePreview());
-        document.getElementById('thaiName').addEventListener('keyup', () => updatePreview());
-        document.getElementById('companyName').addEventListener('keyup', () => updatePreview());
-        document.getElementById('avatar').addEventListener('change', () => updatePreview());
-        document.getElementById('phone').addEventListener('keyup', () => updatePreview());
-        document.getElementById('email').addEventListener('keyup', () => updatePreview());
-        document.getElementById('facebook').addEventListener('keyup', () => updatePreview());
-        document.getElementById('instagram').addEventListener('keyup', () => updatePreview());
-        document.getElementById('line').addEventListener('keyup', () => updatePreview());
-        document.getElementById('youtube').addEventListener('keyup', () => updatePreview());
-
-        document.getElementById('thaiNameFontSize').addEventListener('input', (e) => {
-          document.getElementById('thaiNameFontSizeDisplay').textContent = e.target.value + 'px';
-          updatePreview();
-        });
-
-        document.getElementById('nameFontSize').addEventListener('input', (e) => {
-          document.getElementById('nameFontSizeDisplay').textContent = e.target.value + 'px';
-          updatePreview();
-        });
-
-        document.getElementById('bioFontSize').addEventListener('input', (e) => {
-          document.getElementById('bioFontSizeDisplay').textContent = e.target.value + 'px';
-          updatePreview();
-        });
-
-        document.getElementById('backFontSize').addEventListener('input', (e) => {
-          document.getElementById('backFontSizeDisplay').textContent = e.target.value + 'px';
-          updatePreview();
-        });
-
-        document.querySelectorAll('input[name="nameAlign"]').forEach(radio => {
-          radio.addEventListener('change', () => updatePreview());
-        });
-
         document.getElementById('loadUsername').addEventListener('keypress', (e) => {
           if (e.key === 'Enter') loadProfile();
         });
@@ -1101,24 +922,43 @@ function getProfileHTML(profile: any): string {
               <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));"></div>
               <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
                 ${profile.avatar ? `<img src="${profile.avatar}" class="card-avatar" alt="Avatar">` : '<div class="card-avatar" style="background: rgba(255,255,255,0.3);"></div>'}
-                <div style="font-size: ${profile.thaiNameFontSize || 11}px; color: white; opacity: 0.95; margin-bottom: 2px; text-align: ${profile.nameAlign || 'center'};">${profile.thaiName || 'นาย ชื่อ นามสกุล'}</div>
-                <div class="card-name" style="font-size: ${profile.nameFontSize || 14}px; text-align: ${profile.nameAlign || 'center'};">${profile.displayName}</div>
-                <div class="card-bio" style="font-size: ${profile.bioFontSize || 10}px; opacity: 0.9; margin-bottom: 10px; max-width: 90%; text-align: ${profile.nameAlign || 'center'};">${profile.bio || 'Digital Link Hub'}</div>
+                <div style="font-size: 11px; color: white; opacity: 0.95; margin-bottom: 3px;">นาย ณพัทธ์พงษ์ สุดสนอง</div>
+                <div class="card-name">${profile.displayName}</div>
+                <div class="card-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px; max-width: 90%;">${profile.bio || 'Digital Link Hub'}</div>
               </div>
             </div>
 
             <!-- Back: Business Info -->
             <div class="card-face card-back">
               <div style="position: absolute; top: 15px; left: 15px; right: 15px;">
-                <div style="font-size: 10px; font-weight: 900; color: #cc0000; margin-bottom: 2px; line-height: 1.2;">${profile.companyName || 'บริษัท ไอ.ที.ซี. (1993) จำกัด'}</div>
+                <div style="font-size: 10px; font-weight: 900; color: #cc0000; margin-bottom: 2px; line-height: 1.2;">บริษัท ไอ.ที.ซี. (1993) จำกัด</div>
+                <div style="font-size: 11px; font-weight: 900; color: #cc0000; line-height: 1.2;">I.T.C. (1993) Co., Ltd.</div>
               </div>
-              <div style="position: absolute; bottom: 15px; left: 15px; right: 15px; font-size: ${profile.backFontSize || 8}px; line-height: 1.8;">
-                ${profile.phone ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-solid fa-phone" style="width: 12px; color: #34b7f1;"></i><span>${profile.phone}</span></div>` : ''}
-                ${profile.email ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-solid fa-envelope" style="width: 12px; color: #ea4335;"></i><span>${profile.email}</span></div>` : ''}
-                ${profile.facebook ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-brands fa-facebook-f" style="width: 12px; color: #1877f2;"></i><span>${profile.facebook}</span></div>` : ''}
-                ${profile.instagram ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-brands fa-instagram" style="width: 12px; color: #e1306c;"></i><span>${profile.instagram}</span></div>` : ''}
-                ${profile.line ? `<div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;"><i class="fa-brands fa-line" style="width: 12px; color: #00b900;"></i><span>${profile.line}</span></div>` : ''}
-                ${profile.youtube ? `<div style="display: flex; align-items: center; gap: 4px;"><i class="fa-brands fa-youtube" style="width: 12px; color: #ff0000;"></i><span>${profile.youtube}</span></div>` : ''}
+              <div style="position: absolute; bottom: 15px; left: 15px; right: 15px; font-size: 8px; line-height: 1.8;">
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-solid fa-phone" style="width: 12px; color: #34b7f1;"></i>
+                  <span>089-213-1300</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-solid fa-envelope" style="width: 12px; color: #ea4335;"></i>
+                  <span>napatpong.s@itc-group.co.th</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-brands fa-facebook-f" style="width: 12px; color: #1877f2;"></i>
+                  <span>napatpong</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-brands fa-instagram" style="width: 12px; color: #e1306c;"></i>
+                  <span>napatp0ng</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-brands fa-line" style="width: 12px; color: #00b900;"></i>
+                  <span>napatp0ng</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                  <i class="fa-brands fa-youtube" style="width: 12px; color: #ff0000;"></i>
+                  <span>napatp0ng</span>
+                </div>
               </div>
               <div style="position: absolute; bottom: 10px; right: 10px; width: 60px; height: 60px;">
                 <img src="${qrCodeUrl}" style="width: 100%; height: 100%; object-fit: contain;" alt="QR Code">
