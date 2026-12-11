@@ -316,7 +316,7 @@ function getEditorHTML(): string {
         .preview-card {
           perspective: 1000px;
           width: 100%;
-          height: 200px;
+          aspect-ratio: 16 / 10;
           cursor: pointer;
         }
         .preview-card-inner {
@@ -727,7 +727,7 @@ function getProfileHTML(profile: any): string {
           perspective: 1000px;
           width: 100%;
           max-width: 400px;
-          height: 250px;
+          aspect-ratio: 16 / 10;
           cursor: pointer;
         }
         .card-inner {
