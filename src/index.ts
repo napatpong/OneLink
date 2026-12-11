@@ -490,6 +490,44 @@ function getEditorHTML(): string {
             </div>
           </div>
 
+          <h2 style="margin-top: 30px;">ตั้งค่า Card ด้านหลัง</h2>
+
+          <div class="form-group">
+            <label>เบอร์โทรศัพท์</label>
+            <input type="text" id="phone" placeholder="089-213-1300" value="089-213-1300">
+          </div>
+
+          <div class="form-group">
+            <label>อีเมล</label>
+            <input type="email" id="email" placeholder="napatpong.s@itc-group.co.th" value="napatpong.s@itc-group.co.th">
+          </div>
+
+          <div class="form-group">
+            <label>Facebook</label>
+            <input type="text" id="facebook" placeholder="napatpong" value="napatpong">
+          </div>
+
+          <div class="form-group">
+            <label>Instagram</label>
+            <input type="text" id="instagram" placeholder="napatp0ng" value="napatp0ng">
+          </div>
+
+          <div class="form-group">
+            <label>Line</label>
+            <input type="text" id="line" placeholder="napatp0ng" value="napatp0ng">
+          </div>
+
+          <div class="form-group">
+            <label>YouTube</label>
+            <input type="text" id="youtube" placeholder="napatp0ng" value="napatp0ng">
+          </div>
+
+          <div class="form-group">
+            <label>ขนาดตัวอักษร - ด้านหลัง</label>
+            <input type="range" id="backFontSize" min="6" max="12" value="8" style="width: 100%;">
+            <small id="backFontSizeDisplay">8px</small>
+          </div>
+
           <h2 style="margin-top: 30px;">ลิงก์</h2>
           <div id="links-container"></div>
           <button class="btn-add" onclick="addLink()">+ เพิ่มลิงก์</button>
@@ -649,9 +687,16 @@ function getEditorHTML(): string {
             avatar: document.getElementById('avatar').value,
             thaiName: document.getElementById('thaiName').value,
             companyName: document.getElementById('companyName').value,
+            phone: document.getElementById('phone').value,
+            email: document.getElementById('email').value,
+            facebook: document.getElementById('facebook').value,
+            instagram: document.getElementById('instagram').value,
+            line: document.getElementById('line').value,
+            youtube: document.getElementById('youtube').value,
             thaiNameFontSize: parseInt(document.getElementById('thaiNameFontSize').value),
             nameFontSize: parseInt(document.getElementById('nameFontSize').value),
             bioFontSize: parseInt(document.getElementById('bioFontSize').value),
+            backFontSize: parseInt(document.getElementById('backFontSize').value),
             nameAlign: document.querySelector('input[name="nameAlign"]:checked').value,
             links,
             theme: 'light'
@@ -718,6 +763,16 @@ function getEditorHTML(): string {
               document.getElementById('bioFontSize').value = profile.bioFontSize || 10;
               document.getElementById('bioFontSizeDisplay').textContent = (profile.bioFontSize || 10) + 'px';
 
+              document.getElementById('phone').value = profile.phone || '089-213-1300';
+              document.getElementById('email').value = profile.email || 'napatpong.s@itc-group.co.th';
+              document.getElementById('facebook').value = profile.facebook || 'napatpong';
+              document.getElementById('instagram').value = profile.instagram || 'napatp0ng';
+              document.getElementById('line').value = profile.line || 'napatp0ng';
+              document.getElementById('youtube').value = profile.youtube || 'napatp0ng';
+
+              document.getElementById('backFontSize').value = profile.backFontSize || 8;
+              document.getElementById('backFontSizeDisplay').textContent = (profile.backFontSize || 8) + 'px';
+
               const align = profile.nameAlign || 'center';
               document.querySelector('input[name="nameAlign"][value="' + align + '"]').checked = true;
 
@@ -749,6 +804,12 @@ function getEditorHTML(): string {
         document.getElementById('thaiName').addEventListener('keyup', () => updatePreview());
         document.getElementById('companyName').addEventListener('keyup', () => updatePreview());
         document.getElementById('avatar').addEventListener('change', () => updatePreview());
+        document.getElementById('phone').addEventListener('keyup', () => updatePreview());
+        document.getElementById('email').addEventListener('keyup', () => updatePreview());
+        document.getElementById('facebook').addEventListener('keyup', () => updatePreview());
+        document.getElementById('instagram').addEventListener('keyup', () => updatePreview());
+        document.getElementById('line').addEventListener('keyup', () => updatePreview());
+        document.getElementById('youtube').addEventListener('keyup', () => updatePreview());
 
         document.getElementById('thaiNameFontSize').addEventListener('input', (e) => {
           document.getElementById('thaiNameFontSizeDisplay').textContent = e.target.value + 'px';
@@ -762,6 +823,11 @@ function getEditorHTML(): string {
 
         document.getElementById('bioFontSize').addEventListener('input', (e) => {
           document.getElementById('bioFontSizeDisplay').textContent = e.target.value + 'px';
+          updatePreview();
+        });
+
+        document.getElementById('backFontSize').addEventListener('input', (e) => {
+          document.getElementById('backFontSizeDisplay').textContent = e.target.value + 'px';
           updatePreview();
         });
 
