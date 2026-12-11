@@ -341,15 +341,19 @@ function getEditorHTML(): string {
           opacity: 0.9;
         }
         .preview-links {
-          padding: 15px;
+          padding: 20px;
         }
         .preview-link {
-          background: #f5f5f5;
-          padding: 10px;
-          margin-bottom: 8px;
-          border-radius: 5px;
-          font-size: 12px;
+          display: block;
+          padding: 15px;
+          margin-bottom: 12px;
+          border-radius: 10px;
+          text-decoration: none;
+          color: white;
+          font-weight: 600;
           text-align: center;
+          font-size: 13px;
+          transition: transform 0.2s, box-shadow 0.2s;
         }
         .preview-qr {
           text-align: center;
@@ -486,7 +490,8 @@ function getEditorHTML(): string {
           const linksHtml = links.map(link => {
             const platform = linkPlatforms.find(p => p.name === link.platform);
             const displayText = link.title || (platform ? link.platform : 'Link');
-            return '<div class="preview-link">' + (platform ? platform.icon : '🔗') + ' ' + displayText + '</div>';
+            const bgColor = platform ? platform.color : '#667eea';
+            return '<div class="preview-link" style="background-color: ' + bgColor + ';">' + (platform ? platform.icon : '🔗') + ' ' + displayText + '</div>';
           }).join('');
           document.getElementById('preview-links').innerHTML = linksHtml;
 
