@@ -315,6 +315,7 @@ function getEditorHTML(): string {
         }
         .preview-card {
           perspective: 1000px;
+          -webkit-perspective: 1000px;
           width: 100%;
           aspect-ratio: 16 / 10;
           cursor: pointer;
@@ -324,16 +325,20 @@ function getEditorHTML(): string {
           width: 100%;
           height: 100%;
           transition: transform 0.6s;
+          -webkit-transition: -webkit-transform 0.6s;
           transform-style: preserve-3d;
+          -webkit-transform-style: preserve-3d;
         }
         .preview-card.flipped .preview-card-inner {
           transform: rotateY(180deg);
+          -webkit-transform: rotateY(180deg);
         }
         .preview-card-face {
           position: absolute;
           width: 100%;
           height: 100%;
           backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
           display: flex;
           flex-direction: column;
           padding: 15px;
@@ -346,12 +351,15 @@ function getEditorHTML(): string {
           align-items: center;
           justify-content: center;
           text-align: center;
+          z-index: 2;
         }
         .preview-card-back {
           background: white;
           transform: rotateY(180deg);
+          -webkit-transform: rotateY(180deg);
           color: #333;
           overflow-y: auto;
+          z-index: 1;
         }
         .preview-bio {
           font-size: 12px;
@@ -758,6 +766,7 @@ function getProfileHTML(profile: any): string {
         }
         .profile-card {
           perspective: 1000px;
+          -webkit-perspective: 1000px;
           width: 100%;
           max-width: 350px;
           aspect-ratio: 16 / 10;
@@ -768,16 +777,20 @@ function getProfileHTML(profile: any): string {
           width: 100%;
           height: 100%;
           transition: transform 0.6s;
+          -webkit-transition: -webkit-transform 0.6s;
           transform-style: preserve-3d;
+          -webkit-transform-style: preserve-3d;
         }
         .profile-card.flipped .card-inner {
           transform: rotateY(180deg);
+          -webkit-transform: rotateY(180deg);
         }
         .card-face {
           position: absolute;
           width: 100%;
           height: 100%;
           backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
           display: flex;
           flex-direction: column;
           padding: 15px;
@@ -789,12 +802,15 @@ function getProfileHTML(profile: any): string {
           align-items: center;
           justify-content: center;
           text-align: center;
+          z-index: 2;
         }
         .card-back {
           background: white;
           transform: rotateY(180deg);
+          -webkit-transform: rotateY(180deg);
           color: #333;
           padding: 15px;
+          z-index: 1;
         }
         .card-avatar {
           width: 50px;
