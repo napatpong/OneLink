@@ -465,27 +465,27 @@ function getEditorHTML(): string {
                 </div>
                 <div style="position: absolute; bottom: 10px; left: 10px; right: 10px; font-size: 7px; line-height: 1.6;">
                   <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
-                    <i class="fa-solid fa-phone" style="width: 10px;"></i>
+                    <i class="fa-solid fa-phone" style="width: 10px; color: #34b7f1;"></i>
                     <span>089-213-1300</span>
                   </div>
                   <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
-                    <i class="fa-solid fa-envelope" style="width: 10px;"></i>
+                    <i class="fa-solid fa-envelope" style="width: 10px; color: #ea4335;"></i>
                     <span>napatpong.s@itc-group.co.th</span>
                   </div>
                   <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
-                    <i class="fa-brands fa-facebook-f" style="width: 10px;"></i>
+                    <i class="fa-brands fa-facebook-f" style="width: 10px; color: #1877f2;"></i>
                     <span>napatpong</span>
                   </div>
                   <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
-                    <i class="fa-brands fa-instagram" style="width: 10px;"></i>
+                    <i class="fa-brands fa-instagram" style="width: 10px; color: #e1306c;"></i>
                     <span>napatp0ng</span>
                   </div>
                   <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
-                    <i class="fa-brands fa-line" style="width: 10px;"></i>
+                    <i class="fa-brands fa-line" style="width: 10px; color: #00b900;"></i>
                     <span>napatp0ng</span>
                   </div>
                   <div style="display: flex; align-items: center; gap: 3px;">
-                    <i class="fa-brands fa-youtube" style="width: 10px;"></i>
+                    <i class="fa-brands fa-youtube" style="width: 10px; color: #ff0000;"></i>
                     <span>napatp0ng</span>
                   </div>
                 </div>
@@ -931,27 +931,27 @@ function getProfileHTML(profile: any): string {
               </div>
               <div style="position: absolute; bottom: 15px; left: 15px; right: 15px; font-size: 8px; line-height: 1.8;">
                 <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-solid fa-phone" style="width: 12px;"></i>
+                  <i class="fa-solid fa-phone" style="width: 12px; color: #34b7f1;"></i>
                   <span>089-213-1300</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-solid fa-envelope" style="width: 12px;"></i>
+                  <i class="fa-solid fa-envelope" style="width: 12px; color: #ea4335;"></i>
                   <span>napatpong.s@itc-group.co.th</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-brands fa-facebook-f" style="width: 12px;"></i>
+                  <i class="fa-brands fa-facebook-f" style="width: 12px; color: #1877f2;"></i>
                   <span>napatpong</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-brands fa-instagram" style="width: 12px;"></i>
+                  <i class="fa-brands fa-instagram" style="width: 12px; color: #e1306c;"></i>
                   <span>napatp0ng</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
-                  <i class="fa-brands fa-line" style="width: 12px;"></i>
+                  <i class="fa-brands fa-line" style="width: 12px; color: #00b900;"></i>
                   <span>napatp0ng</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 4px;">
-                  <i class="fa-brands fa-youtube" style="width: 12px;"></i>
+                  <i class="fa-brands fa-youtube" style="width: 12px; color: #ff0000;"></i>
                   <span>napatp0ng</span>
                 </div>
               </div>
