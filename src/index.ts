@@ -554,6 +554,8 @@ function getEditorHTML(): string {
               document.getElementById('avatar').value = profile.avatar;
               links = profile.links || [];
               renderLinks();
+              updatePreview();
+              generateQRCode(profile.username);
               alert('โหลด Profile สำเร็จ!');
             } else {
               alert('ไม่พบ Profile นี้');
