@@ -510,9 +510,10 @@ function getEditorHTML(): string {
           document.getElementById('preview-name').textContent = document.getElementById('displayName').value || 'Your Name';
           document.getElementById('preview-bio').textContent = document.getElementById('bio').value;
 
-          if (document.getElementById('avatar').value) {
-            document.getElementById('preview-avatar').style.backgroundImage = 'url(' + document.getElementById('avatar').value + ')';
-            document.getElementById('preview-avatar').style.backgroundSize = 'cover';
+          const avatarElement = document.getElementById('preview-avatar');
+          if (avatarElement && document.getElementById('avatar').value) {
+            avatarElement.style.backgroundImage = 'url(' + document.getElementById('avatar').value + ')';
+            avatarElement.style.backgroundSize = 'cover';
           }
 
           const linksHtml = links.map(link => {
