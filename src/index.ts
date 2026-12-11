@@ -375,11 +375,11 @@ function getEditorHTML(): string {
     <body>
       <div class="navbar">
         <h1>🔗 OneLink Editor</h1>
-        <div style="display: flex; gap: 10px; align-items: center;">
-          <input type="text" id="loadUsername" placeholder="โหลด profile..." style="padding: 8px; border: 1px solid #ddd; border-radius: 6px; min-width: 140px; font-family: inherit; font-size: 13px;">
-          <button onclick="loadProfile()" style="background: #34b7f1; margin: 0; padding: 8px 12px;">โหลด</button>
-          <button onclick="saveProfile()">บันทึก</button>
-          <button onclick="previewProfile()" style="background: #51cf66; margin-left: 0;">ดูตัวอย่าง</button>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: nowrap;">
+          <input type="text" id="loadUsername" placeholder="โหลด profile..." style="padding: 8px; border: 1px solid #ddd; border-radius: 6px; min-width: 120px; font-family: inherit; font-size: 13px;">
+          <button onclick="loadProfile()" style="background: #34b7f1; margin: 0; padding: 8px 14px; white-space: nowrap;">โหลด</button>
+          <button onclick="saveProfile()" style="padding: 8px 14px; white-space: nowrap;">บันทึก</button>
+          <button onclick="previewProfile()" style="background: #51cf66; margin-left: 0; padding: 8px 14px; white-space: nowrap;">ดูตัวอย่าง</button>
         </div>
       </div>
 
