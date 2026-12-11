@@ -443,17 +443,17 @@ function getEditorHTML(): string {
       <script>
         const linkPlatforms = [
           { name: 'Website', icon: '🌐', color: '#667eea' },
-          { name: 'Line', icon: '💬', color: '#00b900' },
-          { name: 'Facebook', icon: '👍', color: '#1877f2' },
-          { name: 'Instagram', icon: '📷', color: '#e1306c' },
-          { name: 'TikTok', icon: '🎵', color: '#000000' },
-          { name: 'YouTube', icon: '📺', color: '#ff0000' },
+          { name: 'Line', icon: 'L', color: '#00b900' },
+          { name: 'Facebook', icon: 'f', color: '#1877f2' },
+          { name: 'Instagram', icon: '■', color: '#e1306c' },
+          { name: 'TikTok', icon: '♫', color: '#000000' },
+          { name: 'YouTube', icon: '▶', color: '#ff0000' },
           { name: 'Twitter', icon: '𝕏', color: '#000000' },
-          { name: 'Telegram', icon: '✈️', color: '#0088cc' },
+          { name: 'Telegram', icon: '✈', color: '#0088cc' },
           { name: 'WhatsApp', icon: '💬', color: '#25d366' },
-          { name: 'Email', icon: '📧', color: '#ea4335' },
-          { name: 'Phone', icon: '☎️', color: '#34b7f1' },
-          { name: 'Map', icon: '🗺️', color: '#ff5722' },
+          { name: 'Email', icon: '@', color: '#ea4335' },
+          { name: 'Phone', icon: '☎', color: '#34b7f1' },
+          { name: 'Map', icon: '📍', color: '#ff5722' },
         ];
 
         let links = [];
@@ -613,17 +613,17 @@ function getEditorHTML(): string {
 function getProfileHTML(profile: any): string {
   const linkPlatforms: any = {
     'Website': { icon: '🌐', color: '#667eea' },
-    'Line': { icon: '💬', color: '#00b900' },
-    'Facebook': { icon: '👍', color: '#1877f2' },
-    'Instagram': { icon: '📷', color: '#e1306c' },
-    'TikTok': { icon: '🎵', color: '#000000' },
-    'YouTube': { icon: '📺', color: '#ff0000' },
+    'Line': { icon: 'L', color: '#00b900' },
+    'Facebook': { icon: 'f', color: '#1877f2' },
+    'Instagram': { icon: '■', color: '#e1306c' },
+    'TikTok': { icon: '♫', color: '#000000' },
+    'YouTube': { icon: '▶', color: '#ff0000' },
     'Twitter': { icon: '𝕏', color: '#000000' },
-    'Telegram': { icon: '✈️', color: '#0088cc' },
+    'Telegram': { icon: '✈', color: '#0088cc' },
     'WhatsApp': { icon: '💬', color: '#25d366' },
-    'Email': { icon: '📧', color: '#ea4335' },
-    'Phone': { icon: '☎️', color: '#34b7f1' },
-    'Map': { icon: '🗺️', color: '#ff5722' },
+    'Email': { icon: '@', color: '#ea4335' },
+    'Phone': { icon: '☎', color: '#34b7f1' },
+    'Map': { icon: '📍', color: '#ff5722' },
   };
 
   const formatUrl = (url: string, platform: string): string => {
