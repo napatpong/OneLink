@@ -461,7 +461,8 @@ function getEditorHTML(): string {
               </div>
               <div class="preview-card-face preview-card-back">
                 <div style="position: absolute; top: 10px; left: 10px; right: 10px;">
-                  <div style="font-size: 13px; font-weight: 900; color: #cc0000;">I.T.C. (1993) Co., Ltd.</div>
+                  <div style="font-size: 8px; font-weight: 900; color: #cc0000; margin-bottom: 1px; line-height: 1.1;">บริษัท ไอ.ที.ซี. (1993) จำกัด</div>
+                  <div style="font-size: 9px; font-weight: 900; color: #cc0000; line-height: 1.1;">I.T.C. (1993) Co., Ltd.</div>
                 </div>
                 <div style="position: absolute; bottom: 10px; left: 10px; right: 10px; font-size: 7px; line-height: 1.6;">
                   <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
@@ -927,7 +928,8 @@ function getProfileHTML(profile: any): string {
             <!-- Back: Business Info -->
             <div class="card-face card-back">
               <div style="position: absolute; top: 15px; left: 15px; right: 15px;">
-                <div style="font-size: 16px; font-weight: 900; color: #cc0000; margin-bottom: 5px;">I.T.C. (1993) Co., Ltd.</div>
+                <div style="font-size: 10px; font-weight: 900; color: #cc0000; margin-bottom: 2px; line-height: 1.2;">บริษัท ไอ.ที.ซี. (1993) จำกัด</div>
+                <div style="font-size: 11px; font-weight: 900; color: #cc0000; line-height: 1.2;">I.T.C. (1993) Co., Ltd.</div>
               </div>
               <div style="position: absolute; bottom: 15px; left: 15px; right: 15px; font-size: 8px; line-height: 1.8;">
                 <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
