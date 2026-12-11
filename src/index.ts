@@ -346,23 +346,26 @@ function getEditorHTML(): string {
         .preview-link {
           display: flex;
           align-items: center;
-          justify-content: center;
-          gap: 8px;
           padding: 15px;
           margin-bottom: 12px;
           border-radius: 10px;
           text-decoration: none;
           color: white;
           font-weight: 600;
-          text-align: center;
           font-size: 13px;
           transition: transform 0.2s, box-shadow 0.2s;
+          position: relative;
         }
         .preview-link::before {
           content: attr(data-icon);
           font-size: 20px;
-          margin-right: 8px;
-          order: -1;
+          position: absolute;
+          left: 15px;
+          flex-shrink: 0;
+        }
+        .preview-link::after {
+          content: '';
+          flex: 1;
         }
         .preview-qr {
           text-align: center;
@@ -733,8 +736,6 @@ function getProfileHTML(profile: any): string {
         .link {
           display: flex;
           align-items: center;
-          justify-content: center;
-          gap: 8px;
           padding: 15px;
           margin-bottom: 12px;
           border-radius: 10px;
@@ -743,12 +744,18 @@ function getProfileHTML(profile: any): string {
           font-weight: 600;
           text-align: center;
           transition: transform 0.2s, box-shadow 0.2s;
+          position: relative;
         }
         .link::before {
           content: attr(data-icon);
           font-size: 20px;
-          margin-right: 8px;
-          order: -1;
+          position: absolute;
+          left: 15px;
+          flex-shrink: 0;
+        }
+        .link::after {
+          content: '';
+          flex: 1;
         }
         .link:hover {
           transform: translateY(-2px);
