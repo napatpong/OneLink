@@ -510,7 +510,6 @@ function getEditorHTML(): string {
             });
 
             if (response.ok) {
-              alert('บันทึกสำเร็จ!');
               generateQRCode(username);
             } else {
               alert('เกิดข้อผิดพลาด');
@@ -556,7 +555,6 @@ function getEditorHTML(): string {
               renderLinks();
               updatePreview();
               generateQRCode(profile.username);
-              alert('โหลด Profile สำเร็จ!');
             } else {
               alert('ไม่พบ Profile นี้');
             }
