@@ -769,7 +769,7 @@ function getProfileHTML(profile: any): string {
         </div>
 
         <div class="footer">
-          Made with ❤️ by OneLink
+          Made with ❤️ by Napatpong
         </div>
       </div>
     </body>
