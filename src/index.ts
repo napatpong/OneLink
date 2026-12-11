@@ -351,8 +351,9 @@ function getEditorHTML(): string {
           border-top: 1px solid #eee;
         }
         .preview-qr img {
-          max-width: 100px;
-          height: 100px;
+          width: 120px;
+          height: 120px;
+          object-fit: contain;
         }
         small {
           color: #999;
@@ -529,7 +530,7 @@ function getEditorHTML(): string {
             if (response.ok) {
               const blob = await response.blob();
               const url = URL.createObjectURL(blob);
-              qrContainer.innerHTML = '<p style="margin-bottom: 10px; font-size: 12px; color: #999;">QR Code</p><img src="' + url + '" alt="QR Code" style="width: 120px; height: 120px;"><a href="' + url + '" download="onelink-' + username + '.png" style="display: block; margin-top: 10px; color: #667eea; text-decoration: none; font-size: 12px;">Download</a>';
+              qrContainer.innerHTML = '<p style="margin-bottom: 10px; font-size: 12px; color: #999;">QR Code</p><img src="' + url + '" alt="QR Code" style="width: 120px; height: 120px; object-fit: contain; display: block; margin: 0 auto;"><a href="' + url + '" download="onelink-' + username + '.png" style="display: block; margin-top: 10px; color: #667eea; text-decoration: none; font-size: 12px;">Download</a>';
             }
           } catch (error) {
             console.error('QR Code error:', error);
