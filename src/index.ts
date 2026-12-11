@@ -559,13 +559,6 @@ function getEditorHTML(): string {
             avatarElement.style.backgroundSize = 'cover';
           }
 
-          const phoneLink = links.find(l => l.platform === 'Phone');
-          const emailLink = links.find(l => l.platform === 'Email');
-          let contactHtml = '';
-          if (phoneLink?.url) contactHtml += '☎ ' + phoneLink.url + '<br>';
-          if (emailLink?.url) contactHtml += '📧 ' + emailLink.url.replace('mailto:', '');
-          document.getElementById('preview-contact').innerHTML = contactHtml;
-
           const username = document.getElementById('username').value || 'yourname';
           const qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=' + encodeURIComponent('https://onelink.itc-group.co.th/' + username);
           const qrElement = document.getElementById('preview-card-back-qr');
