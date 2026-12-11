@@ -254,10 +254,15 @@ function getEditorHTML(): string {
           border-radius: 6px;
           font-size: 13px;
           font-family: inherit;
+          overflow: auto;
+        }
+        input {
+          overflow-x: auto;
         }
         textarea {
           resize: vertical;
           min-height: 70px;
+          overflow-y: auto;
         }
         input:focus, textarea:focus {
           outline: none;
@@ -464,7 +469,7 @@ function getEditorHTML(): string {
             const selectOptions = linkPlatforms.map(p =>
               '<option value="' + p.name + '"' + (link.platform === p.name ? ' selected' : '') + '>' + p.icon + ' ' + p.name + '</option>'
             ).join('');
-            return '<div class="link-item" style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; gap: 8px;"><select onchange="updateLink(' + link.id + ', ' + "'platform'" + ', this.value)" style="width: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; flex-shrink: 0;">' + selectOptions + '</select><button onclick="removeLink(' + link.id + ')" style="background: #ff6b6b; padding: 10px 15px; flex-shrink: 0;">×</button></div><input type="text" placeholder="ชื่อที่ต้องการแสดง (เช่น My Website)" value="' + (link.title || '') + '" onchange="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 12px;"><input type="text" placeholder="https://..." value="' + link.url + '" onchange="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px;"></div>';
+            return '<div class="link-item" style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; gap: 8px;"><select onchange="updateLink(' + link.id + ', ' + "'platform'" + ', this.value)" style="width: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; flex-shrink: 0;">' + selectOptions + '</select><button onclick="removeLink(' + link.id + ')" style="background: #ff6b6b; padding: 10px 15px; flex-shrink: 0;">×</button></div><input type="text" placeholder="ชื่อที่ต้องการแสดง (เช่น My Website)" value="' + (link.title || '') + '" onchange="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 12px; overflow-x: auto;"><input type="text" placeholder="https://..." value="' + link.url + '" onchange="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; overflow-x: auto;"></div>';
           }).join('');
           updatePreview();
         }
