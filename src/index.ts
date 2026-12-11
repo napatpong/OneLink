@@ -376,8 +376,8 @@ function getEditorHTML(): string {
       <div class="navbar">
         <h1>🔗 OneLink Editor</h1>
         <div style="display: flex; gap: 10px; align-items: center;">
-          <input type="text" id="loadUsername" placeholder="โหลด profile..." style="padding: 10px 15px; border: 1px solid #ddd; border-radius: 5px; width: 150px; font-family: inherit;">
-          <button onclick="loadProfile()" style="background: #34b7f1; margin: 0;">โหลด</button>
+          <input type="text" id="loadUsername" placeholder="โหลด profile..." style="padding: 8px; border: 1px solid #ddd; border-radius: 6px; min-width: 140px; font-family: inherit; font-size: 13px;">
+          <button onclick="loadProfile()" style="background: #34b7f1; margin: 0; padding: 8px 12px;">โหลด</button>
           <button onclick="saveProfile()">บันทึก</button>
           <button onclick="previewProfile()" style="background: #51cf66; margin-left: 0;">ดูตัวอย่าง</button>
         </div>
@@ -469,7 +469,7 @@ function getEditorHTML(): string {
             const selectOptions = linkPlatforms.map(p =>
               '<option value="' + p.name + '"' + (link.platform === p.name ? ' selected' : '') + '>' + p.icon + ' ' + p.name + '</option>'
             ).join('');
-            return '<div class="link-item" style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; gap: 8px;"><select onchange="updateLink(' + link.id + ', ' + "'platform'" + ', this.value)" style="width: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; flex-shrink: 0;">' + selectOptions + '</select><button onclick="removeLink(' + link.id + ')" style="background: #ff6b6b; padding: 10px 15px; flex-shrink: 0;">×</button></div><input type="text" placeholder="ชื่อที่ต้องการแสดง (เช่น My Website)" value="' + (link.title || '') + '" onchange="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 12px; overflow-x: auto;"><input type="text" placeholder="https://..." value="' + link.url + '" onchange="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; overflow-x: auto;"></div>';
+            return '<div class="link-item" style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; gap: 8px;"><select onchange="updateLink(' + link.id + ', ' + "'platform'" + ', this.value)" style="min-width: 160px; padding: 8px; border: 1px solid #ddd; border-radius: 5px; flex-shrink: 0; font-size: 13px;">' + selectOptions + '</select><button onclick="removeLink(' + link.id + ')" style="background: #ff6b6b; padding: 8px 12px; flex-shrink: 0; font-size: 16px;">×</button></div><input type="text" placeholder="ชื่อที่ต้องการแสดง (เช่น My Website)" value="' + (link.title || '') + '" onchange="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" style="padding: 8px; border: 1px solid #ddd; border-radius: 5px; font-size: 12px; overflow-x: auto;"><input type="text" placeholder="https://..." value="' + link.url + '" onchange="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" style="padding: 8px; border: 1px solid #ddd; border-radius: 5px; overflow-x: auto;"></div>';
           }).join('');
           updatePreview();
         }
