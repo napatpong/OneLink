@@ -455,9 +455,9 @@ function getEditorHTML(): string {
             <div class="preview-card-inner">
               <div class="preview-card-face preview-card-front">
                 <div id="preview-avatar" style="width: 50px; height: 50px; background: rgba(255,255,255,0.3); border-radius: 50%; margin-bottom: 8px;"></div>
+                <div style="font-size: 9px; color: white; opacity: 0.9; margin-bottom: 2px;">นาย ณพัทธ์พงษ์ สุดสนอง</div>
                 <div id="preview-name" style="font-size: 14px; font-weight: 600; margin-bottom: 3px;">Your Name</div>
                 <div id="preview-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px;">Bio</div>
-                <div id="preview-contact" style="font-size: 9px; line-height: 1.4;"></div>
               </div>
               <div class="preview-card-face preview-card-back">
                 <div style="position: absolute; top: 10px; left: 10px; right: 10px;">
