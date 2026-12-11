@@ -722,26 +722,6 @@ function getProfileHTML(profile: any): string {
           transform: translateY(-2px);
           box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
-        .qr-section {
-          border-top: 1px solid #eee;
-          padding: 20px;
-          text-align: center;
-        }
-        .qr-code {
-          width: 150px;
-          height: 150px;
-          margin: 0 auto;
-          background: #f5f5f5;
-          border-radius: 10px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .qr-label {
-          font-size: 12px;
-          color: #999;
-          margin-top: 10px;
-        }
         .footer {
           text-align: center;
           padding: 15px;
@@ -761,11 +741,6 @@ function getProfileHTML(profile: any): string {
 
         <div class="links">
           ${linksHTML}
-        </div>
-
-        <div class="qr-section">
-          <div class="qr-label">สแกนเพื่อเข้าชม</div>
-          <img src="/api/qrcode/${profile.username}" alt="QR Code" style="width: 120px; height: 120px;">
         </div>
 
         <div class="footer">
