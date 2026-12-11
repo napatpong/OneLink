@@ -1,5 +1,3 @@
-import QRCode from 'qrcode';
-
 export interface Profile {
   username: string;
   displayName: string;
@@ -45,22 +43,6 @@ export async function listProfiles(kv: KVNamespace): Promise<Profile[]> {
   }
 
   return profiles;
-}
-
-export async function generateQRCode(text: string): Promise<Buffer> {
-  try {
-    const qrCode = await QRCode.toBuffer(text, {
-      errorCorrectionLevel: 'H',
-      type: 'image/png',
-      quality: 0.95,
-      margin: 1,
-      width: 300,
-    });
-    return qrCode;
-  } catch (error) {
-    console.error('Error generating QR code:', error);
-    throw new Error('Failed to generate QR code');
-  }
 }
 
 export async function deleteProfile(kv: KVNamespace, username: string): Promise<void> {

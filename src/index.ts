@@ -1,7 +1,6 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
-import { serveStatic } from 'hono/cloudflare-workers';
-import { generateQRCode, getProfile, saveProfile, listProfiles } from './lib/profiles';
+import { getProfile, saveProfile } from './lib/profiles';
 
 type Bindings = {
   PROFILES: KVNamespace;
@@ -11,9 +10,6 @@ const app = new Hono<{ Bindings: Bindings }>();
 
 // Enable CORS
 app.use('*', cors());
-
-// Serve static files
-app.use('/static/*', serveStatic({ root: './' }));
 
 // Routes
 
@@ -73,10 +69,10 @@ app.post('/api/profile', async (c) => {
 // API: Get QR Code
 app.get('/api/qrcode/:username', async (c) => {
   const username = c.req.param('username');
-  const qrCode = await generateQRCode(`https://onelink.itc-group.co.th/${username}`);
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://onelink.itc-group.co.th/${encodeURIComponent(username)}`;
 
-  c.header('Content-Type', 'image/png');
-  return c.body(qrCode);
+  // Redirect to external QR code service
+  return c.redirect(qrUrl);
 });
 
 // Editor page
@@ -360,6 +356,14 @@ function getEditorHTML(): string {
           max-width: 100px;
           height: 100px;
         }
+        small {
+          color: #999;
+          font-size: 12px;
+        }
+        h2 {
+          margin-bottom: 20px;
+          font-size: 20px;
+        }
       </style>
     </head>
     <body>
@@ -373,12 +377,12 @@ function getEditorHTML(): string {
 
       <div class="container">
         <div class="editor-section">
-          <h2 style="margin-bottom: 20px;">ข้อมูลโปรไฟล์</h2>
+          <h2>ข้อมูลโปรไฟล์</h2>
 
           <div class="form-group">
             <label>Username (URL slug)</label>
             <input type="text" id="username" placeholder="yourname" required>
-            <small style="color: #999;">https://onelink.itc-group.co.th/<strong id="url-preview">yourname</strong></small>
+            <small>https://onelink.itc-group.co.th/<strong id="url-preview">yourname</strong></small>
           </div>
 
           <div class="form-group">
@@ -396,7 +400,7 @@ function getEditorHTML(): string {
             <input type="url" id="avatar" placeholder="https://example.com/avatar.jpg">
           </div>
 
-          <h2 style="margin-bottom: 20px; margin-top: 30px;">ลิงก์</h2>
+          <h2 style="margin-top: 30px;">ลิงก์</h2>
           <div id="links-container"></div>
           <button class="btn-add" onclick="addLink()">+ เพิ่มลิงก์</button>
         </div>
@@ -453,15 +457,12 @@ function getEditorHTML(): string {
 
         function renderLinks() {
           const container = document.getElementById('links-container');
-          container.innerHTML = links.map(link => \`
-            <div class="link-item">
-              <select onchange="updateLink(\${link.id}, 'platform', this.value)" style="width: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
-                \${linkPlatforms.map(p => \`<option value="\${p.name}" \${link.platform === p.name ? 'selected' : ''}>\${p.icon} \${p.name}</option>\`).join('')}
-              </select>
-              <input type="text" placeholder="https://..." value="\${link.url}" onchange="updateLink(\${link.id}, 'url', this.value)" onkeyup="updateLink(\${link.id}, 'url', this.value)">
-              <button onclick="removeLink(\${link.id})" style="background: #ff6b6b; padding: 10px 15px;">×</button>
-            </div>
-          \`).join('');
+          container.innerHTML = links.map(link => {
+            const selectOptions = linkPlatforms.map(p =>
+              '<option value="' + p.name + '"' + (link.platform === p.name ? ' selected' : '') + '>' + p.icon + ' ' + p.name + '</option>'
+            ).join('');
+            return '<div class="link-item"><select onchange="updateLink(' + link.id + ', ' + "'platform'" + ', this.value)" style="width: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">' + selectOptions + '</select><input type="text" placeholder="https://..." value="' + link.url + '" onchange="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'url'" + ', this.value)"><button onclick="removeLink(' + link.id + ')" style="background: #ff6b6b; padding: 10px 15px;">×</button></div>';
+          }).join('');
           updatePreview();
         }
 
@@ -470,13 +471,14 @@ function getEditorHTML(): string {
           document.getElementById('preview-bio').textContent = document.getElementById('bio').value;
 
           if (document.getElementById('avatar').value) {
-            document.getElementById('preview-avatar').style.backgroundImage = \`url('\${document.getElementById('avatar').value}')\`;
+            document.getElementById('preview-avatar').style.backgroundImage = 'url(' + document.getElementById('avatar').value + ')';
             document.getElementById('preview-avatar').style.backgroundSize = 'cover';
           }
 
-          const linksHtml = links.map(link => \`
-            <div class="preview-link">\${linkPlatforms.find(p => p.name === link.platform)?.icon} \${link.platform}</div>
-          \`).join('');
+          const linksHtml = links.map(link => {
+            const platform = linkPlatforms.find(p => p.name === link.platform);
+            return '<div class="preview-link">' + (platform ? platform.icon + ' ' + link.platform : '🔗 Link') + '</div>';
+          }).join('');
           document.getElementById('preview-links').innerHTML = linksHtml;
 
           document.getElementById('url-preview').textContent = document.getElementById('username').value || 'yourname';
@@ -522,15 +524,11 @@ function getEditorHTML(): string {
           qrContainer.innerHTML = '<p>กำลังสร้าง QR Code...</p>';
 
           try {
-            const response = await fetch(\`/api/qrcode/\${username}\`);
+            const response = await fetch('/api/qrcode/' + username);
             if (response.ok) {
               const blob = await response.blob();
               const url = URL.createObjectURL(blob);
-              qrContainer.innerHTML = \`
-                <p style="margin-bottom: 10px; font-size: 12px; color: #999;">QR Code</p>
-                <img src="\${url}" alt="QR Code">
-                <a href="\${url}" download="onelink-\${username}.png" style="display: block; margin-top: 10px; color: #667eea; text-decoration: none; font-size: 12px;">Download</a>
-              \`;
+              qrContainer.innerHTML = '<p style="margin-bottom: 10px; font-size: 12px; color: #999;">QR Code</p><img src="' + url + '" alt="QR Code" style="width: 120px; height: 120px;"><a href="' + url + '" download="onelink-' + username + '.png" style="display: block; margin-top: 10px; color: #667eea; text-decoration: none; font-size: 12px;">Download</a>';
             }
           } catch (error) {
             console.error('QR Code error:', error);
@@ -540,7 +538,7 @@ function getEditorHTML(): string {
         function previewProfile() {
           const username = document.getElementById('username').value;
           if (username) {
-            window.open(\`/\${username}\`, '_blank');
+            window.open('/' + username, '_blank');
           } else {
             alert('กรุณากรอก Username ก่อน');
           }
@@ -573,13 +571,20 @@ function getProfileHTML(profile: any): string {
     'Map': { icon: '🗺️', color: '#ff5722' },
   };
 
-  return \`
+  const linksHTML = profile.links.map((link: any) => {
+    const platform = linkPlatforms[link.platform] || { icon: '🔗', color: '#667eea' };
+    return `<a href="${link.url}" target="_blank" class="link" style="background-color: ${platform.color};">${platform.icon} ${link.platform}</a>`;
+  }).join('');
+
+  const avatarStyle = profile.avatar ? `background-image: url('${profile.avatar}'); background-size: cover;` : '';
+
+  return `
     <!DOCTYPE html>
     <html lang="th">
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>\${profile.displayName} - OneLink</title>
+      <title>${profile.displayName} - OneLink</title>
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -611,7 +616,7 @@ function getProfileHTML(profile: any): string {
           background: white;
           border-radius: 50%;
           margin: 0 auto 20px;
-          \${profile.avatar ? \`background-image: url('\${profile.avatar}'); background-size: cover;\` : ''}
+          ${avatarStyle}
         }
         .name {
           font-size: 24px;
@@ -673,20 +678,17 @@ function getProfileHTML(profile: any): string {
       <div class="profile-card">
         <div class="header">
           <div class="avatar"></div>
-          <div class="name">\${profile.displayName}</div>
-          <div class="bio">\${profile.bio}</div>
+          <div class="name">${profile.displayName}</div>
+          <div class="bio">${profile.bio}</div>
         </div>
 
         <div class="links">
-          \${profile.links.map((link: any) => {
-            const platform = linkPlatforms[link.platform] || { icon: '🔗', color: '#667eea' };
-            return \`<a href="\${link.url}" target="_blank" class="link" style="background-color: \${platform.color};">\${platform.icon} \${link.platform}</a>\`;
-          }).join('')}
+          ${linksHTML}
         </div>
 
         <div class="qr-section">
           <div class="qr-label">สแกนเพื่อเข้าชม</div>
-          <img src="/api/qrcode/\${profile.username}" alt="QR Code" style="width: 120px; height: 120px;">
+          <img src="/api/qrcode/${profile.username}" alt="QR Code" style="width: 120px; height: 120px;">
         </div>
 
         <div class="footer">
@@ -695,5 +697,5 @@ function getProfileHTML(profile: any): string {
       </div>
     </body>
     </html>
-  \`;
+  `;
 }

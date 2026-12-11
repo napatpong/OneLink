@@ -9,8 +9,7 @@
     "build": "wrangler build"
   },
   "dependencies": {
-    "hono": "^4.0.0",
-    "qrcode": "^1.5.3"
+    "hono": "^4.0.0"
   },
   "devDependencies": {
     "wrangler": "^3.0.0",
