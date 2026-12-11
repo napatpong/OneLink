@@ -1,4 +1,4 @@
-name = "onelink"
+name = "onelink-production"
 main = "src/index.ts"
 compatibility_date = "2024-11-01"
 
@@ -8,7 +8,7 @@ binding = "PROFILES"
 id = "21925e432fb349ca876452dd3180ce63"
 preview_id = "f6f985b1cc554bd688b2f5cc90e9e8db"
 
-# Production environment
-[env.production]
-route = "onelink.itc-group.co.th/*"
-zone_name = "itc-group.co.th"
+# Route configuration for custom domain
+routes = [
+  { pattern = "onelink.itc-group.co.th/*", zone_name = "itc-group.co.th" }
+]

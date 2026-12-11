@@ -569,9 +569,54 @@ function getProfileHTML(profile: any): string {
     'Map': { icon: '🗺️', color: '#ff5722' },
   };
 
+  const formatUrl = (url: string, platform: string): string => {
+    if (!url) return '#';
+
+    // Email links
+    if (platform === 'Email' && !url.startsWith('mailto:')) {
+      return `mailto:${url}`;
+    }
+
+    // Phone links
+    if (platform === 'Phone' && !url.startsWith('tel:')) {
+      return `tel:${url}`;
+    }
+
+    // Already has protocol
+    if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('mailto:') || url.startsWith('tel:')) {
+      return url;
+    }
+
+    // Platform-specific URLs
+    switch(platform) {
+      case 'Line':
+        return `https://line.me/ti/p/${url}`;
+      case 'Facebook':
+        return `https://facebook.com/${url}`;
+      case 'Instagram':
+        return `https://instagram.com/${url}`;
+      case 'TikTok':
+        return `https://tiktok.com/@${url}`;
+      case 'YouTube':
+        return `https://youtube.com/@${url}`;
+      case 'Twitter':
+        return `https://twitter.com/${url}`;
+      case 'Telegram':
+        return `https://t.me/${url}`;
+      case 'WhatsApp':
+        return `https://wa.me/${url}`;
+      case 'Map':
+        return `https://maps.google.com/?q=${encodeURIComponent(url)}`;
+      default:
+        // For website, add https if no protocol
+        return url.startsWith('http') ? url : `https://${url}`;
+    }
+  };
+
   const linksHTML = profile.links.map((link: any) => {
     const platform = linkPlatforms[link.platform] || { icon: '🔗', color: '#667eea' };
-    return `<a href="${link.url}" target="_blank" class="link" style="background-color: ${platform.color};">${platform.icon} ${link.platform}</a>`;
+    const formattedUrl = formatUrl(link.url, link.platform);
+    return `<a href="${formattedUrl}" target="_blank" class="link" style="background-color: ${platform.color};">${platform.icon} ${link.platform}</a>`;
   }).join('');
 
   const avatarStyle = profile.avatar ? `background-image: url('${profile.avatar}'); background-size: cover;` : '';
