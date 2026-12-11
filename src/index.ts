@@ -756,7 +756,7 @@ function getProfileHTML(profile: any): string {
           backface-visibility: hidden;
           display: flex;
           flex-direction: column;
-          padding: 20px;
+          padding: 15px;
           box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
         }
         .card-front {
@@ -770,37 +770,37 @@ function getProfileHTML(profile: any): string {
           background: white;
           transform: rotateY(180deg);
           color: #333;
-          padding: 20px;
+          padding: 15px;
         }
         .card-avatar {
-          width: 80px;
-          height: 80px;
+          width: 50px;
+          height: 50px;
           background: white;
           border-radius: 50%;
-          margin-bottom: 15px;
+          margin-bottom: 8px;
           object-fit: cover;
         }
         .card-name {
-          font-size: 20px;
+          font-size: 14px;
           font-weight: 700;
-          margin-bottom: 5px;
+          margin-bottom: 3px;
         }
         .card-company {
-          font-size: 12px;
+          font-size: 10px;
           opacity: 0.9;
           margin-bottom: 2px;
         }
         .card-position {
-          font-size: 12px;
+          font-size: 10px;
           opacity: 0.9;
           margin-bottom: 10px;
         }
         .card-contact {
-          font-size: 11px;
-          line-height: 1.6;
+          font-size: 9px;
+          line-height: 1.4;
         }
         .card-contact-item {
-          margin-bottom: 8px;
+          margin-bottom: 5px;
         }
         .card-links {
           margin-top: 10px;
@@ -858,8 +858,8 @@ function getProfileHTML(profile: any): string {
               <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
                 ${profile.avatar ? `<img src="${profile.avatar}" class="card-avatar" alt="Avatar">` : '<div class="card-avatar" style="background: rgba(255,255,255,0.3);"></div>'}
                 <div class="card-name">${profile.displayName}</div>
-                <div class="card-bio" style="font-size: 11px; opacity: 0.9; margin-bottom: 15px; max-width: 90%;">${profile.bio || 'Digital Link Hub'}</div>
-                <div class="card-contact" style="text-align: center; font-size: 10px;">
+                <div class="card-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px; max-width: 90%;">${profile.bio || 'Digital Link Hub'}</div>
+                <div class="card-contact" style="text-align: center; font-size: 9px;">
                   ${profile.links.find((l: any) => l.platform === 'Phone')?.url ? `<div class="card-contact-item">☎ ${profile.links.find((l: any) => l.platform === 'Phone').url}</div>` : ''}
                   ${profile.links.find((l: any) => l.platform === 'Email')?.url ? `<div class="card-contact-item">📧 ${profile.links.find((l: any) => l.platform === 'Email').url.replace('mailto:', '')}</div>` : ''}
                 </div>
