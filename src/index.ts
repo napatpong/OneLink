@@ -735,7 +735,7 @@ function getProfileHTML(profile: any): string {
         .profile-card {
           perspective: 1000px;
           width: 100%;
-          max-width: 400px;
+          max-width: 350px;
           aspect-ratio: 16 / 10;
           cursor: pointer;
         }
@@ -819,7 +819,7 @@ function getProfileHTML(profile: any): string {
         }
         .links-section {
           width: 100%;
-          max-width: 400px;
+          max-width: 350px;
         }
         .link {
           display: flex;
