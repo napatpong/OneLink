@@ -205,6 +205,7 @@ function getEditorHTML(): string {
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>OneLink Editor</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -358,12 +359,10 @@ function getEditorHTML(): string {
           transition: transform 0.2s, box-shadow 0.2s;
           position: relative;
         }
-        .preview-link::before {
-          content: attr(data-icon);
-          font-size: 20px;
+        .preview-link i {
           position: absolute;
           left: 15px;
-          flex-shrink: 0;
+          font-size: 20px;
         }
         .preview-qr {
           text-align: center;
@@ -442,18 +441,18 @@ function getEditorHTML(): string {
 
       <script>
         const linkPlatforms = [
-          { name: 'Website', icon: '🌐', color: '#667eea' },
-          { name: 'Line', icon: 'L', color: '#00b900' },
-          { name: 'Facebook', icon: 'f', color: '#1877f2' },
-          { name: 'Instagram', icon: '■', color: '#e1306c' },
-          { name: 'TikTok', icon: '♫', color: '#000000' },
-          { name: 'YouTube', icon: '▶', color: '#ff0000' },
-          { name: 'Twitter', icon: '𝕏', color: '#000000' },
-          { name: 'Telegram', icon: '✈', color: '#0088cc' },
-          { name: 'WhatsApp', icon: '💬', color: '#25d366' },
-          { name: 'Email', icon: '@', color: '#ea4335' },
-          { name: 'Phone', icon: '☎', color: '#34b7f1' },
-          { name: 'Map', icon: '📍', color: '#ff5722' },
+          { name: 'Website', icon: 'fa-solid fa-globe', color: '#667eea' },
+          { name: 'Line', icon: 'fa-brands fa-line', color: '#00b900' },
+          { name: 'Facebook', icon: 'fa-brands fa-facebook-f', color: '#1877f2' },
+          { name: 'Instagram', icon: 'fa-brands fa-instagram', color: '#e1306c' },
+          { name: 'TikTok', icon: 'fa-brands fa-tiktok', color: '#000000' },
+          { name: 'YouTube', icon: 'fa-brands fa-youtube', color: '#ff0000' },
+          { name: 'Twitter', icon: 'fa-brands fa-x-twitter', color: '#000000' },
+          { name: 'Telegram', icon: 'fa-brands fa-telegram', color: '#0088cc' },
+          { name: 'WhatsApp', icon: 'fa-brands fa-whatsapp', color: '#25d366' },
+          { name: 'Email', icon: 'fa-solid fa-envelope', color: '#ea4335' },
+          { name: 'Phone', icon: 'fa-solid fa-phone', color: '#34b7f1' },
+          { name: 'Map', icon: 'fa-solid fa-location-dot', color: '#ff5722' },
         ];
 
         let links = [];
@@ -501,8 +500,8 @@ function getEditorHTML(): string {
             const platform = linkPlatforms.find(p => p.name === link.platform);
             const displayText = link.title || (platform ? link.platform : 'Link');
             const bgColor = platform ? platform.color : '#667eea';
-            const icon = platform ? platform.icon : '🔗';
-            return '<div class="preview-link" style="background-color: ' + bgColor + ';" data-icon="' + icon + '">' + displayText + '</div>';
+            const iconClass = platform ? platform.icon : 'fa-solid fa-link';
+            return '<div class="preview-link" style="background-color: ' + bgColor + ';"><i class="' + iconClass + '"></i>' + displayText + '</div>';
           }).join('');
           document.getElementById('preview-links').innerHTML = linksHtml;
 
@@ -612,18 +611,18 @@ function getEditorHTML(): string {
 
 function getProfileHTML(profile: any): string {
   const linkPlatforms: any = {
-    'Website': { icon: '🌐', color: '#667eea' },
-    'Line': { icon: 'L', color: '#00b900' },
-    'Facebook': { icon: 'f', color: '#1877f2' },
-    'Instagram': { icon: '■', color: '#e1306c' },
-    'TikTok': { icon: '♫', color: '#000000' },
-    'YouTube': { icon: '▶', color: '#ff0000' },
-    'Twitter': { icon: '𝕏', color: '#000000' },
-    'Telegram': { icon: '✈', color: '#0088cc' },
-    'WhatsApp': { icon: '💬', color: '#25d366' },
-    'Email': { icon: '@', color: '#ea4335' },
-    'Phone': { icon: '☎', color: '#34b7f1' },
-    'Map': { icon: '📍', color: '#ff5722' },
+    'Website': { icon: 'fa-solid fa-globe', color: '#667eea' },
+    'Line': { icon: 'fa-brands fa-line', color: '#00b900' },
+    'Facebook': { icon: 'fa-brands fa-facebook-f', color: '#1877f2' },
+    'Instagram': { icon: 'fa-brands fa-instagram', color: '#e1306c' },
+    'TikTok': { icon: 'fa-brands fa-tiktok', color: '#000000' },
+    'YouTube': { icon: 'fa-brands fa-youtube', color: '#ff0000' },
+    'Twitter': { icon: 'fa-brands fa-x-twitter', color: '#000000' },
+    'Telegram': { icon: 'fa-brands fa-telegram', color: '#0088cc' },
+    'WhatsApp': { icon: 'fa-brands fa-whatsapp', color: '#25d366' },
+    'Email': { icon: 'fa-solid fa-envelope', color: '#ea4335' },
+    'Phone': { icon: 'fa-solid fa-phone', color: '#34b7f1' },
+    'Map': { icon: 'fa-solid fa-location-dot', color: '#ff5722' },
   };
 
   const formatUrl = (url: string, platform: string): string => {
@@ -671,10 +670,10 @@ function getProfileHTML(profile: any): string {
   };
 
   const linksHTML = profile.links.map((link: any) => {
-    const platform = linkPlatforms[link.platform] || { icon: '🔗', color: '#667eea' };
+    const platform = linkPlatforms[link.platform] || { icon: 'fa-solid fa-link', color: '#667eea' };
     const formattedUrl = formatUrl(link.url, link.platform);
     const displayText = link.title || link.platform;
-    return `<a href="${formattedUrl}" target="_blank" class="link" style="background-color: ${platform.color};" data-icon="${platform.icon}">${displayText}</a>`;
+    return `<a href="${formattedUrl}" target="_blank" class="link" style="background-color: ${platform.color};"><i class="${platform.icon}"></i>${displayText}</a>`;
   }).join('');
 
   const avatarStyle = profile.avatar ? `background-image: url('${profile.avatar}'); background-size: cover;` : '';
@@ -686,6 +685,7 @@ function getProfileHTML(profile: any): string {
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>${profile.displayName} - OneLink</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -746,12 +746,10 @@ function getProfileHTML(profile: any): string {
           transition: transform 0.2s, box-shadow 0.2s;
           position: relative;
         }
-        .link::before {
-          content: attr(data-icon);
-          font-size: 20px;
+        .link i {
           position: absolute;
           left: 15px;
-          flex-shrink: 0;
+          font-size: 20px;
         }
         .link:hover {
           transform: translateY(-2px);
