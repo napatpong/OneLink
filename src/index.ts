@@ -720,9 +720,11 @@ function getEditorHTML(): string {
             });
 
             if (response.ok) {
+              alert('✅ บันทึก Profile สำเร็จ!');
               generateQRCode(username);
             } else {
-              alert('เกิดข้อผิดพลาด');
+              alert('❌ เกิดข้อผิดพลาด: ' + response.status);
+            }
             }
           } catch (error) {
             console.error('Error:', error);
