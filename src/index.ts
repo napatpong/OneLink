@@ -1010,17 +1010,16 @@ function getProfileHTML(profile: any): string {
               <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));"></div>
               <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
                 ${profile.avatar ? `<img src="${profile.avatar}" class="card-avatar" alt="Avatar">` : '<div class="card-avatar" style="background: rgba(255,255,255,0.3);"></div>'}
-                <div style="font-size: 11px; color: white; opacity: 0.95; margin-bottom: 3px;">นาย ณพัทธ์พงษ์ สุดสนอง</div>
-                <div class="card-name">${profile.displayName}</div>
-                <div class="card-bio" style="font-size: 10px; opacity: 0.9; margin-bottom: 10px; max-width: 90%;">${profile.bio || 'Digital Link Hub'}</div>
+                <div style="font-size: ${profile.thaiNameFontSize || 11}px; color: white; opacity: 0.95; margin-bottom: 2px;">${profile.thaiName || 'นาย ชื่อ นามสกุล'}</div>
+                <div class="card-name" style="font-size: ${profile.nameFontSize || 14}px; text-align: ${profile.nameAlign || 'center'};">${profile.displayName}</div>
+                <div class="card-bio" style="font-size: ${profile.bioFontSize || 10}px; opacity: 0.9; margin-bottom: 10px; max-width: 90%;">${profile.bio || 'Digital Link Hub'}</div>
               </div>
             </div>
 
             <!-- Back: Business Info -->
             <div class="card-face card-back">
               <div style="position: absolute; top: 15px; left: 15px; right: 15px;">
-                <div style="font-size: 10px; font-weight: 900; color: #cc0000; margin-bottom: 2px; line-height: 1.2;">บริษัท ไอ.ที.ซี. (1993) จำกัด</div>
-                <div style="font-size: 11px; font-weight: 900; color: #cc0000; line-height: 1.2;">I.T.C. (1993) Co., Ltd.</div>
+                <div style="font-size: 10px; font-weight: 900; color: #cc0000; margin-bottom: 2px; line-height: 1.2;">${profile.companyName || 'บริษัท ไอ.ที.ซี. (1993) จำกัด'}</div>
               </div>
               <div style="position: absolute; bottom: 15px; left: 15px; right: 15px; font-size: 8px; line-height: 1.8;">
                 <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
