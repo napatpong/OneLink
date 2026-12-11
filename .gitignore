@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+*.log
+.env
+.env.local
+.env.*.local
+*.code-workspace
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

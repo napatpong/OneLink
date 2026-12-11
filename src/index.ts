@@ -1,0 +1,699 @@
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { serveStatic } from 'hono/cloudflare-workers';
+import { generateQRCode, getProfile, saveProfile, listProfiles } from './lib/profiles';
+
+type Bindings = {
+  PROFILES: KVNamespace;
+};
+
+const app = new Hono<{ Bindings: Bindings }>();
+
+// Enable CORS
+app.use('*', cors());
+
+// Serve static files
+app.use('/static/*', serveStatic({ root: './' }));
+
+// Routes
+
+// Home page - redirect to /app or show landing
+app.get('/', async (c) => {
+  return c.html(getLandingHTML());
+});
+
+// Get profile page
+app.get('/:username', async (c) => {
+  const username = c.req.param('username');
+  const profile = await getProfile(c.env.PROFILES, username);
+
+  if (!profile) {
+    return c.json({ error: 'Profile not found' }, 404);
+  }
+
+  return c.html(getProfileHTML(profile));
+});
+
+// API: Get profile
+app.get('/api/profile/:username', async (c) => {
+  const username = c.req.param('username');
+  const profile = await getProfile(c.env.PROFILES, username);
+
+  if (!profile) {
+    return c.json({ error: 'Profile not found' }, 404);
+  }
+
+  return c.json(profile);
+});
+
+// API: Create/Update profile
+app.post('/api/profile', async (c) => {
+  const body = await c.req.json();
+  const { username, displayName, bio, avatar, links, theme } = body;
+
+  if (!username || !displayName) {
+    return c.json({ error: 'Username and display name are required' }, 400);
+  }
+
+  const profile = {
+    username,
+    displayName,
+    bio: bio || '',
+    avatar: avatar || '',
+    links: links || [],
+    theme: theme || 'light',
+    createdAt: new Date().toISOString(),
+  };
+
+  await saveProfile(c.env.PROFILES, username, profile);
+
+  return c.json({ success: true, profile });
+});
+
+// API: Get QR Code
+app.get('/api/qrcode/:username', async (c) => {
+  const username = c.req.param('username');
+  const qrCode = await generateQRCode(`https://onelink.itc-group.co.th/${username}`);
+
+  c.header('Content-Type', 'image/png');
+  return c.body(qrCode);
+});
+
+// Editor page
+app.get('/app', async (c) => {
+  return c.html(getEditorHTML());
+});
+
+export default app;
+
+// HTML Templates
+function getLandingHTML(): string {
+  return `
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>OneLink - Your Single Link Hub</title>
+      <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #333;
+        }
+        .container {
+          text-align: center;
+          background: white;
+          padding: 60px 40px;
+          border-radius: 20px;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+          max-width: 600px;
+        }
+        h1 {
+          font-size: 48px;
+          margin-bottom: 20px;
+          color: #667eea;
+        }
+        p {
+          font-size: 18px;
+          margin-bottom: 30px;
+          color: #666;
+        }
+        .buttons {
+          display: flex;
+          gap: 15px;
+          justify-content: center;
+        }
+        button {
+          padding: 15px 40px;
+          font-size: 16px;
+          border: none;
+          border-radius: 10px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+        .btn-primary {
+          background: #667eea;
+          color: white;
+        }
+        .btn-primary:hover {
+          background: #5568d3;
+          transform: translateY(-2px);
+        }
+        .btn-secondary {
+          background: #f5f5f5;
+          color: #667eea;
+          border: 2px solid #667eea;
+        }
+        .btn-secondary:hover {
+          background: #f0f0f0;
+        }
+        .features {
+          margin-top: 50px;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          gap: 20px;
+          text-align: left;
+        }
+        .feature {
+          padding: 20px;
+          background: #f9f9f9;
+          border-radius: 10px;
+        }
+        .feature h3 {
+          color: #667eea;
+          margin-bottom: 10px;
+        }
+        .feature p {
+          font-size: 14px;
+          margin-bottom: 0;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <h1>🔗 OneLink</h1>
+        <p>สร้างลิงก์เดียว เชื่อมต่อทุกโลกออนไลน์ของคุณ</p>
+        <div class="buttons">
+          <button class="btn-primary" onclick="window.location.href='/app'">เริ่มต้นเลย</button>
+          <button class="btn-secondary" onclick="alert('Demo mode')">ดูตัวอย่าง</button>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <h3>📱 Multi Links</h3>
+            <p>เชื่อมต่อหลาย ๆ ลิงก์ในที่เดียว</p>
+          </div>
+          <div class="feature">
+            <h3>📊 QR Code</h3>
+            <p>สร้าง QR Code สำหรับนามบัตร</p>
+          </div>
+          <div class="feature">
+            <h3>🎨 Customize</h3>
+            <p>ปรับแต่งสไตล์ตามต้องการ</p>
+          </div>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+}
+
+function getEditorHTML(): string {
+  return `
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>OneLink Editor</title>
+      <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+          background: #f5f5f5;
+        }
+        .navbar {
+          background: white;
+          padding: 15px 20px;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .navbar h1 {
+          font-size: 24px;
+          color: #667eea;
+        }
+        .container {
+          display: grid;
+          grid-template-columns: 1fr 350px;
+          gap: 20px;
+          padding: 20px;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+        .editor-section {
+          background: white;
+          padding: 30px;
+          border-radius: 10px;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+          margin-bottom: 20px;
+        }
+        label {
+          display: block;
+          margin-bottom: 8px;
+          font-weight: 600;
+          color: #333;
+        }
+        input, textarea {
+          width: 100%;
+          padding: 12px;
+          border: 1px solid #ddd;
+          border-radius: 8px;
+          font-size: 14px;
+          font-family: inherit;
+        }
+        textarea {
+          resize: vertical;
+          min-height: 100px;
+        }
+        input:focus, textarea:focus {
+          outline: none;
+          border-color: #667eea;
+          box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .link-item {
+          background: #f9f9f9;
+          padding: 15px;
+          border-radius: 8px;
+          margin-bottom: 10px;
+          display: flex;
+          gap: 10px;
+          align-items: flex-start;
+        }
+        .link-item input {
+          flex: 1;
+        }
+        .link-item button {
+          background: #ff6b6b;
+          color: white;
+          border: none;
+          padding: 10px 15px;
+          border-radius: 5px;
+          cursor: pointer;
+        }
+        button {
+          padding: 12px 24px;
+          background: #667eea;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          font-size: 14px;
+          font-weight: 600;
+        }
+        button:hover {
+          background: #5568d3;
+        }
+        .btn-add {
+          background: #51cf66;
+        }
+        .btn-add:hover {
+          background: #40c057;
+        }
+        .preview {
+          position: sticky;
+          top: 20px;
+        }
+        .preview-card {
+          background: white;
+          border-radius: 10px;
+          overflow: hidden;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .preview-header {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          padding: 20px;
+          color: white;
+          text-align: center;
+        }
+        .preview-avatar {
+          width: 60px;
+          height: 60px;
+          background: #ddd;
+          border-radius: 50%;
+          margin: 0 auto 10px;
+        }
+        .preview-name {
+          font-size: 18px;
+          font-weight: 600;
+          margin-bottom: 5px;
+        }
+        .preview-bio {
+          font-size: 12px;
+          opacity: 0.9;
+        }
+        .preview-links {
+          padding: 15px;
+        }
+        .preview-link {
+          background: #f5f5f5;
+          padding: 10px;
+          margin-bottom: 8px;
+          border-radius: 5px;
+          font-size: 12px;
+          text-align: center;
+        }
+        .preview-qr {
+          text-align: center;
+          padding: 15px;
+          border-top: 1px solid #eee;
+        }
+        .preview-qr img {
+          max-width: 100px;
+          height: 100px;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="navbar">
+        <h1>🔗 OneLink Editor</h1>
+        <div>
+          <button onclick="saveProfile()">บันทึก</button>
+          <button onclick="previewProfile()" style="background: #51cf66; margin-left: 10px;">ดูตัวอย่าง</button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="editor-section">
+          <h2 style="margin-bottom: 20px;">ข้อมูลโปรไฟล์</h2>
+
+          <div class="form-group">
+            <label>Username (URL slug)</label>
+            <input type="text" id="username" placeholder="yourname" required>
+            <small style="color: #999;">https://onelink.itc-group.co.th/<strong id="url-preview">yourname</strong></small>
+          </div>
+
+          <div class="form-group">
+            <label>ชื่อแสดง</label>
+            <input type="text" id="displayName" placeholder="Your Name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea id="bio" placeholder="เขียนเกี่ยวกับตัวคุณ..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Avatar URL</label>
+            <input type="url" id="avatar" placeholder="https://example.com/avatar.jpg">
+          </div>
+
+          <h2 style="margin-bottom: 20px; margin-top: 30px;">ลิงก์</h2>
+          <div id="links-container"></div>
+          <button class="btn-add" onclick="addLink()">+ เพิ่มลิงก์</button>
+        </div>
+
+        <div class="preview">
+          <div class="preview-card">
+            <div class="preview-header">
+              <div class="preview-avatar" id="preview-avatar"></div>
+              <div class="preview-name" id="preview-name">Your Name</div>
+              <div class="preview-bio" id="preview-bio"></div>
+            </div>
+            <div class="preview-links" id="preview-links"></div>
+            <div class="preview-qr" id="preview-qr"></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const linkPlatforms = [
+          { name: 'Website', icon: '🌐', color: '#667eea' },
+          { name: 'Line', icon: '💬', color: '#00b900' },
+          { name: 'Facebook', icon: '👍', color: '#1877f2' },
+          { name: 'Instagram', icon: '📷', color: '#e1306c' },
+          { name: 'TikTok', icon: '🎵', color: '#000000' },
+          { name: 'YouTube', icon: '📺', color: '#ff0000' },
+          { name: 'Twitter', icon: '𝕏', color: '#000000' },
+          { name: 'Telegram', icon: '✈️', color: '#0088cc' },
+          { name: 'WhatsApp', icon: '💬', color: '#25d366' },
+          { name: 'Email', icon: '📧', color: '#ea4335' },
+          { name: 'Phone', icon: '☎️', color: '#34b7f1' },
+          { name: 'Map', icon: '🗺️', color: '#ff5722' },
+        ];
+
+        let links = [];
+
+        function addLink() {
+          const id = Date.now();
+          links.push({ id, platform: 'Website', url: '', title: '' });
+          renderLinks();
+        }
+
+        function removeLink(id) {
+          links = links.filter(l => l.id !== id);
+          renderLinks();
+        }
+
+        function updateLink(id, field, value) {
+          const link = links.find(l => l.id === id);
+          if (link) {
+            link[field] = value;
+            updatePreview();
+          }
+        }
+
+        function renderLinks() {
+          const container = document.getElementById('links-container');
+          container.innerHTML = links.map(link => \`
+            <div class="link-item">
+              <select onchange="updateLink(\${link.id}, 'platform', this.value)" style="width: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                \${linkPlatforms.map(p => \`<option value="\${p.name}" \${link.platform === p.name ? 'selected' : ''}>\${p.icon} \${p.name}</option>\`).join('')}
+              </select>
+              <input type="text" placeholder="https://..." value="\${link.url}" onchange="updateLink(\${link.id}, 'url', this.value)" onkeyup="updateLink(\${link.id}, 'url', this.value)">
+              <button onclick="removeLink(\${link.id})" style="background: #ff6b6b; padding: 10px 15px;">×</button>
+            </div>
+          \`).join('');
+          updatePreview();
+        }
+
+        function updatePreview() {
+          document.getElementById('preview-name').textContent = document.getElementById('displayName').value || 'Your Name';
+          document.getElementById('preview-bio').textContent = document.getElementById('bio').value;
+
+          if (document.getElementById('avatar').value) {
+            document.getElementById('preview-avatar').style.backgroundImage = \`url('\${document.getElementById('avatar').value}')\`;
+            document.getElementById('preview-avatar').style.backgroundSize = 'cover';
+          }
+
+          const linksHtml = links.map(link => \`
+            <div class="preview-link">\${linkPlatforms.find(p => p.name === link.platform)?.icon} \${link.platform}</div>
+          \`).join('');
+          document.getElementById('preview-links').innerHTML = linksHtml;
+
+          document.getElementById('url-preview').textContent = document.getElementById('username').value || 'yourname';
+        }
+
+        async function saveProfile() {
+          const username = document.getElementById('username').value.trim();
+          if (!username) {
+            alert('กรุณากรอก Username');
+            return;
+          }
+
+          const profile = {
+            username,
+            displayName: document.getElementById('displayName').value,
+            bio: document.getElementById('bio').value,
+            avatar: document.getElementById('avatar').value,
+            links,
+            theme: 'light'
+          };
+
+          try {
+            const response = await fetch('/api/profile', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(profile)
+            });
+
+            if (response.ok) {
+              alert('บันทึกสำเร็จ!');
+              generateQRCode(username);
+            } else {
+              alert('เกิดข้อผิดพลาด');
+            }
+          } catch (error) {
+            console.error('Error:', error);
+            alert('เกิดข้อผิดพลาด: ' + error.message);
+          }
+        }
+
+        async function generateQRCode(username) {
+          const qrContainer = document.getElementById('preview-qr');
+          qrContainer.innerHTML = '<p>กำลังสร้าง QR Code...</p>';
+
+          try {
+            const response = await fetch(\`/api/qrcode/\${username}\`);
+            if (response.ok) {
+              const blob = await response.blob();
+              const url = URL.createObjectURL(blob);
+              qrContainer.innerHTML = \`
+                <p style="margin-bottom: 10px; font-size: 12px; color: #999;">QR Code</p>
+                <img src="\${url}" alt="QR Code">
+                <a href="\${url}" download="onelink-\${username}.png" style="display: block; margin-top: 10px; color: #667eea; text-decoration: none; font-size: 12px;">Download</a>
+              \`;
+            }
+          } catch (error) {
+            console.error('QR Code error:', error);
+          }
+        }
+
+        function previewProfile() {
+          const username = document.getElementById('username').value;
+          if (username) {
+            window.open(\`/\${username}\`, '_blank');
+          } else {
+            alert('กรุณากรอก Username ก่อน');
+          }
+        }
+
+        document.getElementById('username').addEventListener('keyup', () => updatePreview());
+        document.getElementById('displayName').addEventListener('keyup', () => updatePreview());
+        document.getElementById('bio').addEventListener('keyup', () => updatePreview());
+
+        addLink();
+      </script>
+    </body>
+    </html>
+  `;
+}
+
+function getProfileHTML(profile: any): string {
+  const linkPlatforms: any = {
+    'Website': { icon: '🌐', color: '#667eea' },
+    'Line': { icon: '💬', color: '#00b900' },
+    'Facebook': { icon: '👍', color: '#1877f2' },
+    'Instagram': { icon: '📷', color: '#e1306c' },
+    'TikTok': { icon: '🎵', color: '#000000' },
+    'YouTube': { icon: '📺', color: '#ff0000' },
+    'Twitter': { icon: '𝕏', color: '#000000' },
+    'Telegram': { icon: '✈️', color: '#0088cc' },
+    'WhatsApp': { icon: '💬', color: '#25d366' },
+    'Email': { icon: '📧', color: '#ea4335' },
+    'Phone': { icon: '☎️', color: '#34b7f1' },
+    'Map': { icon: '🗺️', color: '#ff5722' },
+  };
+
+  return \`
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>\${profile.displayName} - OneLink</title>
+      <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+        }
+        .profile-card {
+          background: white;
+          border-radius: 20px;
+          max-width: 400px;
+          width: 100%;
+          overflow: hidden;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .header {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          padding: 40px 20px;
+          text-align: center;
+          color: white;
+        }
+        .avatar {
+          width: 80px;
+          height: 80px;
+          background: white;
+          border-radius: 50%;
+          margin: 0 auto 20px;
+          \${profile.avatar ? \`background-image: url('\${profile.avatar}'); background-size: cover;\` : ''}
+        }
+        .name {
+          font-size: 24px;
+          font-weight: 700;
+          margin-bottom: 8px;
+        }
+        .bio {
+          font-size: 14px;
+          opacity: 0.9;
+        }
+        .links {
+          padding: 20px;
+        }
+        .link {
+          display: block;
+          padding: 15px;
+          margin-bottom: 12px;
+          border-radius: 10px;
+          text-decoration: none;
+          color: white;
+          font-weight: 600;
+          text-align: center;
+          transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .link:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .qr-section {
+          border-top: 1px solid #eee;
+          padding: 20px;
+          text-align: center;
+        }
+        .qr-code {
+          width: 150px;
+          height: 150px;
+          margin: 0 auto;
+          background: #f5f5f5;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .qr-label {
+          font-size: 12px;
+          color: #999;
+          margin-top: 10px;
+        }
+        .footer {
+          text-align: center;
+          padding: 15px;
+          border-top: 1px solid #eee;
+          font-size: 12px;
+          color: #999;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="profile-card">
+        <div class="header">
+          <div class="avatar"></div>
+          <div class="name">\${profile.displayName}</div>
+          <div class="bio">\${profile.bio}</div>
+        </div>
+
+        <div class="links">
+          \${profile.links.map((link: any) => {
+            const platform = linkPlatforms[link.platform] || { icon: '🔗', color: '#667eea' };
+            return \`<a href="\${link.url}" target="_blank" class="link" style="background-color: \${platform.color};">\${platform.icon} \${link.platform}</a>\`;
+          }).join('')}
+        </div>
+
+        <div class="qr-section">
+          <div class="qr-label">สแกนเพื่อเข้าชม</div>
+          <img src="/api/qrcode/\${profile.username}" alt="QR Code" style="width: 120px; height: 120px;">
+        </div>
+
+        <div class="footer">
+          Made with ❤️ by OneLink
+        </div>
+      </div>
+    </body>
+    </html>
+  \`;
+}

@@ -1,0 +1,22 @@
+name = "onelink"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+env = "production"
+
+# Cloudflare KV Namespace for storing link profiles
+kv_namespaces = [
+  { binding = "PROFILES", id = "YOUR_KV_NAMESPACE_ID", preview_id = "YOUR_PREVIEW_KV_NAMESPACE_ID" }
+]
+
+# Routes
+routes = [
+  { pattern = "onelink.itc-group.co.th/*", zone_name = "itc-group.co.th" }
+]
+
+# Environment variables
+[env.production]
+route = "onelink.itc-group.co.th/*"
+zone_name = "itc-group.co.th"
+
+[[analytics_engine_datasets]]
+dataset = "analytics"

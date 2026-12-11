@@ -1,0 +1,19 @@
+{
+  "name": "onelink",
+  "version": "1.0.0",
+  "description": "OneLink - Create QR codes and link multiple social profiles like linktr.ee",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "wrangler build"
+  },
+  "dependencies": {
+    "hono": "^4.0.0",
+    "qrcode": "^1.5.3"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0",
+    "@types/node": "^20.0.0"
+  }
+}
