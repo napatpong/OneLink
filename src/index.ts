@@ -480,7 +480,7 @@ function getEditorHTML(): string {
           const container = document.getElementById('links-container');
           container.innerHTML = links.map(link => {
             const selectOptions = linkPlatforms.map(p =>
-              '<option value="' + p.name + '"' + (link.platform === p.name ? ' selected' : '') + '>' + p.icon + ' ' + p.name + '</option>'
+              '<option value="' + p.name + '"' + (link.platform === p.name ? ' selected' : '') + '>' + p.name + '</option>'
             ).join('');
             return '<div class="link-item" style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; gap: 8px;"><select onchange="updateLink(' + link.id + ', ' + "'platform'" + ', this.value)" style="min-width: 160px; padding: 8px; border: 1px solid #ddd; border-radius: 5px; flex-shrink: 0; font-size: 13px;">' + selectOptions + '</select><button onclick="removeLink(' + link.id + ')" style="background: #ff6b6b; padding: 8px 12px; flex-shrink: 0; font-size: 16px;">×</button></div><input type="text" placeholder="ชื่อที่ต้องการแสดง (เช่น My Website)" value="' + (link.title || '') + '" onchange="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" style="padding: 8px; border: 1px solid #ddd; border-radius: 5px; font-size: 12px; overflow-x: auto;"><input type="text" placeholder="https://..." value="' + link.url + '" onchange="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" style="padding: 8px; border: 1px solid #ddd; border-radius: 5px; overflow-x: auto;"></div>';
           }).join('');
