@@ -460,15 +460,33 @@ function getEditorHTML(): string {
                 <div id="preview-contact" style="font-size: 9px; line-height: 1.4;"></div>
               </div>
               <div class="preview-card-face preview-card-back">
-                <div>
-                  <div style="font-size: 10px; font-weight: 600; margin-bottom: 6px;">I.T.C. (1993) Co., Ltd.</div>
-                  <div style="font-size: 7px; line-height: 1.4;">
-                    <div>☎ 089-213-1300</div>
-                    <div>📧 napatpong.s@itc-group.co.th</div>
-                    <div style="margin-top: 4px;">
-                      <span>FB: napatpong</span> |
-                      <span>Line: napatp0ng</span>
-                    </div>
+                <div style="position: absolute; top: 10px; left: 10px; right: 10px;">
+                  <div style="font-size: 13px; font-weight: 900; color: #cc0000;">I.T.C. (1993) Co., Ltd.</div>
+                </div>
+                <div style="position: absolute; bottom: 10px; left: 10px; right: 10px; font-size: 7px; line-height: 1.6;">
+                  <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
+                    <i class="fa-solid fa-phone" style="width: 10px;"></i>
+                    <span>089-213-1300</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
+                    <i class="fa-solid fa-envelope" style="width: 10px;"></i>
+                    <span>napatpong.s@itc-group.co.th</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
+                    <i class="fa-brands fa-facebook-f" style="width: 10px;"></i>
+                    <span>napatpong</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
+                    <i class="fa-brands fa-instagram" style="width: 10px;"></i>
+                    <span>napatp0ng</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 3px; margin-bottom: 2px;">
+                    <i class="fa-brands fa-line" style="width: 10px;"></i>
+                    <span>napatp0ng</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 3px;">
+                    <i class="fa-brands fa-youtube" style="width: 10px;"></i>
+                    <span>napatp0ng</span>
                   </div>
                 </div>
                 <div style="position: absolute; bottom: 8px; right: 8px; width: 50px; height: 50px;">
@@ -908,15 +926,33 @@ function getProfileHTML(profile: any): string {
 
             <!-- Back: Business Info -->
             <div class="card-face card-back">
-              <div>
-                <div style="font-size: 11px; font-weight: 600; margin-bottom: 8px;">I.T.C. (1993) Co., Ltd.</div>
-                <div style="font-size: 8px; line-height: 1.6;">
-                  <div>☎ 089-213-1300</div>
-                  <div>📧 napatpong.s@itc-group.co.th</div>
-                  <div style="margin-top: 5px;">
-                    <span>FB: napatpong</span> |
-                    <span>Line: napatp0ng</span>
-                  </div>
+              <div style="position: absolute; top: 15px; left: 15px; right: 15px;">
+                <div style="font-size: 16px; font-weight: 900; color: #cc0000; margin-bottom: 5px;">I.T.C. (1993) Co., Ltd.</div>
+              </div>
+              <div style="position: absolute; bottom: 15px; left: 15px; right: 15px; font-size: 8px; line-height: 1.8;">
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-solid fa-phone" style="width: 12px;"></i>
+                  <span>089-213-1300</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-solid fa-envelope" style="width: 12px;"></i>
+                  <span>napatpong.s@itc-group.co.th</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-brands fa-facebook-f" style="width: 12px;"></i>
+                  <span>napatpong</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-brands fa-instagram" style="width: 12px;"></i>
+                  <span>napatp0ng</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 3px;">
+                  <i class="fa-brands fa-line" style="width: 12px;"></i>
+                  <span>napatp0ng</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                  <i class="fa-brands fa-youtube" style="width: 12px;"></i>
+                  <span>napatp0ng</span>
                 </div>
               </div>
               <div style="position: absolute; bottom: 10px; right: 10px; width: 60px; height: 60px;">
