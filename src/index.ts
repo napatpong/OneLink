@@ -459,7 +459,7 @@ function getEditorHTML(): string {
             const selectOptions = linkPlatforms.map(p =>
               '<option value="' + p.name + '"' + (link.platform === p.name ? ' selected' : '') + '>' + p.icon + ' ' + p.name + '</option>'
             ).join('');
-            return '<div class="link-item"><select onchange="updateLink(' + link.id + ', ' + "'platform'" + ', this.value)" style="width: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">' + selectOptions + '</select><input type="text" placeholder="https://..." value="' + link.url + '" onchange="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'url'" + ', this.value)"><button onclick="removeLink(' + link.id + ')" style="background: #ff6b6b; padding: 10px 15px;">×</button></div>';
+            return '<div class="link-item" style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; gap: 8px;"><select onchange="updateLink(' + link.id + ', ' + "'platform'" + ', this.value)" style="width: 120px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; flex-shrink: 0;">' + selectOptions + '</select><button onclick="removeLink(' + link.id + ')" style="background: #ff6b6b; padding: 10px 15px; flex-shrink: 0;">×</button></div><input type="text" placeholder="ชื่อที่ต้องการแสดง (เช่น My Website)" value="' + (link.title || '') + '" onchange="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'title'" + ', this.value)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 12px;"><input type="text" placeholder="https://..." value="' + link.url + '" onchange="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" onkeyup="updateLink(' + link.id + ', ' + "'url'" + ', this.value)" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px;"></div>';
           }).join('');
           updatePreview();
         }
@@ -475,7 +475,8 @@ function getEditorHTML(): string {
 
           const linksHtml = links.map(link => {
             const platform = linkPlatforms.find(p => p.name === link.platform);
-            return '<div class="preview-link">' + (platform ? platform.icon + ' ' + link.platform : '🔗 Link') + '</div>';
+            const displayText = link.title || (platform ? link.platform : 'Link');
+            return '<div class="preview-link">' + (platform ? platform.icon : '🔗') + ' ' + displayText + '</div>';
           }).join('');
           document.getElementById('preview-links').innerHTML = linksHtml;
 
@@ -616,7 +617,8 @@ function getProfileHTML(profile: any): string {
   const linksHTML = profile.links.map((link: any) => {
     const platform = linkPlatforms[link.platform] || { icon: '🔗', color: '#667eea' };
     const formattedUrl = formatUrl(link.url, link.platform);
-    return `<a href="${formattedUrl}" target="_blank" class="link" style="background-color: ${platform.color};">${platform.icon} ${link.platform}</a>`;
+    const displayText = link.title || link.platform;
+    return `<a href="${formattedUrl}" target="_blank" class="link" style="background-color: ${platform.color};">${platform.icon} ${displayText}</a>`;
   }).join('');
 
   const avatarStyle = profile.avatar ? `background-image: url('${profile.avatar}'); background-size: cover;` : '';
